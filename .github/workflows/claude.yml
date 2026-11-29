@@ -79,10 +79,36 @@ jobs:
       actions: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
           token: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+
+      # SECURITY: this repo is public, so anyone can comment on an issue. Claude
+      # only sees comments from people with write access (plus the bots that
+      # post on our behalf), so a stranger can't slip instructions into the
+      # thread. Note the issue BODY is still included — but only write-access
+      # authors trigger Claude automatically (see autolabel above).
+      - name: List trusted commenters
+        id: trusted
+        env:
+          GH_TOKEN: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          users=$(gh api --paginate "repos/$REPO/collaborators?affiliation=all&per_page=100" \
+            -q '.[] | select(.permissions.push == true) | .login' | paste -sd, -)
+          echo "logins=${users},claude[bot],github-actions[bot]" >> "$GITHUB_OUTPUT"
+
+      # SECURITY: stop ImageMagick fetching URLs (`convert https://…`), which
+      # would otherwise be a way to send data out of the runner. Local files
+      # and PDF→JPEG conversion still work.
+      - name: Lock down ImageMagick network access
+        run: |
+          for p in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do
+            [ -f "$p" ] || continue
+            sudo sed -i 's#</policymap>#  <policy domain="coder" rights="none" pattern="{URL,HTTP,HTTPS,FTP,MVG,MSL}" />\n  <policy domain="delegate" rights="none" pattern="{URL,HTTP,HTTPS,FTP}" />\n  <policy domain="path" rights="none" pattern="@*" />\n</policymap>#' "$p"
+          done
 
       # OCR toolchain for the `programme-metadata` skill (.claude/skills/…),
       # which turns a scanned programme PDF into on-page cast/crew data.
@@ -96,24 +122,29 @@ jobs:
 
       - name: Run Claude Code
         id: claude
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         env:
           # Exposed to Claude's shell so it can download issue attachments, which
           # live at github.com/user-attachments/... and require authentication
           # (they are NOT public, even on a public repo). See CLAUDE.md.
-          GH_ATTACHMENT_TOKEN: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          # SECURITY: prefer a dedicated READ-ONLY token in the
+          # GH_ATTACHMENT_TOKEN secret; falls back to the main PAT until it exists.
+          GH_ATTACHMENT_TOKEN: ${{ secrets.GH_ATTACHMENT_TOKEN || secrets.CLAUDE_GITHUB_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
-          # curl: download images (issue attachments need the auth header above;
-          #   pasted public URLs don't). convert/magick: resize or convert an
-          #   asset to a web-friendly format when marketing supplies the wrong one.
-          # pdftoppm/pdftotext/tesseract/python3 + the skill's extract-text.sh:
-          #   the programme-metadata OCR skill. Without these on the allow-list,
-          #   the Action blocks them (no interactive approval in CI) and OCR fails.
-          # npm audit / npm audit fix: let Claude inspect and fix dependency
-          #   vulnerabilities raised by the nightly security-audit workflow.
-          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm install *),Bash(npm run *),Bash(npm audit),Bash(npm audit *),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(curl:*),Bash(convert:*),Bash(magick:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(tesseract:*),Bash(python3:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
+          include_comments_by_actor: ${{ steps.trusted.outputs.logins }}
+          # SECURITY: Claude reads untrusted text (issue threads, PDF contents),
+          # so the allow-list is kept deliberately narrow — no raw curl, no
+          # python3, no `npm install <anything>`, no arbitrary `npm run`.
+          # scripts/fetch-asset.sh: the only downloader (HTTPS GET, token only
+          #   sent to github.com/user-attachments, refuses credential-bearing URLs).
+          # convert/magick: resize or convert an asset (network access disabled
+          #   by the ImageMagick lock-down step above).
+          # pdftoppm/pdftotext + the skill's extract-text.sh: programme OCR (the
+          #   script runs tesseract/pypdf itself, so they aren't allowed directly).
+          # npm audit / npm audit fix: fix advisories raised by security-audit.yml.
+          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm run build),Bash(npm audit),Bash(npm audit --json),Bash(npm audit fix),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(scripts/fetch-asset.sh:*),Bash(./scripts/fetch-asset.sh:*),Bash(convert:*),Bash(magick:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
 
       # The action pushes a branch and posts a "Create PR" link but does NOT open
       # the PR itself. Open it automatically so the flow is hands-off end to end:

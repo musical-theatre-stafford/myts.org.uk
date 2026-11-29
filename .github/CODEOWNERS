@@ -14,3 +14,9 @@
 /package.json            @rogerfoxcroft
 /package-lock.json       @rogerfoxcroft
 /src/content.config.ts   @rogerfoxcroft
+
+# Code and instructions that run inside the workflows (with their secrets) or
+# steer the Claude bot — a change here is as sensitive as a workflow change.
+/scripts/                @rogerfoxcroft
+/.claude/                @rogerfoxcroft
+/CLAUDE.md               @rogerfoxcroft

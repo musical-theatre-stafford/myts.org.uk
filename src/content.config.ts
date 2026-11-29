@@ -1,6 +1,15 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Links rendered into href attributes: must be real web addresses. Plain
+// z.string().url() also accepts javascript: and data: URLs, which would run
+// code when clicked.
+const webUrl = () =>
+  z
+    .string()
+    .url()
+    .refine((u) => /^https?:\/\//i.test(u), { message: 'Must be an http:// or https:// link' });
+
 /**
  * Shows collection: one markdown file per production.
  * Marketing files an issue like "Add show: Grease, April 15–18, tickets: [link]"
@@ -18,7 +27,7 @@ const shows = defineCollection({
       dates_start: z.date(),
       dates_end: z.date().optional(),
       venue: z.string().default('Stafford Gatehouse Theatre'),
-      ticket_url: z.string().url().optional(),
+      ticket_url: webUrl().optional(),
       poster: image().optional(),
       // Manual override; leave unset to let the site derive from dates.
       status: z.enum(['upcoming', 'current', 'past']).optional(),
@@ -74,7 +83,7 @@ const alumni = defineCollection({
       // Year they were last with MYTS — used to order the list (newest first).
       year_left: z.number().int().gte(1980).lte(2100).optional(),
       // Optional link to a profile or their own site.
-      link: z.string().url().optional(),
+      link: webUrl().optional(),
     }),
 });
 
