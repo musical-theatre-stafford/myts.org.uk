@@ -168,14 +168,16 @@ jobs:
           # so the allow-list is kept deliberately narrow — no raw curl, no
           # python3, no `npm install <anything>`, no arbitrary `npm run`.
           # scripts/fetch-asset.sh: the only downloader (HTTPS GET, token only
-          #   sent to github.com/user-attachments, refuses credential-bearing URLs).
+          #   sent to github.com/user-attachments, refuses credential-bearing URLs)
+          #   and the only way to copy an image the action already fetched from
+          #   /tmp/github-images/ into the repo.
           # convert/magick/identify: inspect, resize or convert an asset (network
           #   access disabled by the ImageMagick lock-down step above).
-          # file: check what type a downloaded file really is.
+          # file / ls / wc -c: check a downloaded file's type and size.
           # pdftoppm/pdftotext + the skill's extract-text.sh: programme OCR (the
           #   script runs tesseract/pypdf itself, so they aren't allowed directly).
           # npm audit / npm audit fix: fix advisories raised by security-audit.yml.
-          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm run build),Bash(npm audit),Bash(npm audit --json),Bash(npm audit fix),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(scripts/fetch-asset.sh:*),Bash(./scripts/fetch-asset.sh:*),Bash(convert:*),Bash(magick:*),Bash(identify:*),Bash(file:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
+          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm run build),Bash(npm audit),Bash(npm audit --json),Bash(npm audit fix),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(scripts/fetch-asset.sh:*),Bash(./scripts/fetch-asset.sh:*),Bash(convert:*),Bash(magick:*),Bash(identify:*),Bash(file:*),Bash(ls:*),Bash(wc -c:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
 
       # The action pushes a branch and posts a "Create PR" link but does NOT open
       # the PR itself. Open it automatically so the flow is hands-off end to end:
