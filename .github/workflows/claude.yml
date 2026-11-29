@@ -169,12 +169,13 @@ jobs:
           # python3, no `npm install <anything>`, no arbitrary `npm run`.
           # scripts/fetch-asset.sh: the only downloader (HTTPS GET, token only
           #   sent to github.com/user-attachments, refuses credential-bearing URLs).
-          # convert/magick: resize or convert an asset (network access disabled
-          #   by the ImageMagick lock-down step above).
+          # convert/magick/identify: inspect, resize or convert an asset (network
+          #   access disabled by the ImageMagick lock-down step above).
+          # file: check what type a downloaded file really is.
           # pdftoppm/pdftotext + the skill's extract-text.sh: programme OCR (the
           #   script runs tesseract/pypdf itself, so they aren't allowed directly).
           # npm audit / npm audit fix: fix advisories raised by security-audit.yml.
-          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm run build),Bash(npm audit),Bash(npm audit --json),Bash(npm audit fix),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(scripts/fetch-asset.sh:*),Bash(./scripts/fetch-asset.sh:*),Bash(convert:*),Bash(magick:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
+          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm run build),Bash(npm audit),Bash(npm audit --json),Bash(npm audit fix),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(scripts/fetch-asset.sh:*),Bash(./scripts/fetch-asset.sh:*),Bash(convert:*),Bash(magick:*),Bash(identify:*),Bash(file:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
 
       # The action pushes a branch and posts a "Create PR" link but does NOT open
       # the PR itself. Open it automatically so the flow is hands-off end to end:
@@ -202,6 +203,13 @@ jobs:
           # makes his review required to merge.
           IS_SECURITY: ${{ contains(github.event.issue.labels.*.name, 'security') }}
         run: |
+          # The action reports a branch name even when Claude changed nothing
+          # (e.g. it only answered a question), in which case the branch was
+          # never pushed. Nothing to open then.
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "Claude made no changes (branch $BRANCH was never pushed) — no PR needed."
+            exit 0
+          fi
           if [ -n "$(gh pr list --repo "$REPO" --head "$BRANCH" --json number -q '.[0].number')" ]; then
             echo "A PR already exists for $BRANCH — nothing to do."
             exit 0
@@ -210,7 +218,7 @@ jobs:
           # marketing dashboard shows it, so lead with Claude's own commit message
           # (falls back to the request title if the branch can't be read).
           git fetch --depth=1 origin "$BRANCH" >/dev/null 2>&1 || true
-          SUMMARY=$(git log -1 --format=%s "origin/$BRANCH" 2>/dev/null)
+          SUMMARY=$(git log -1 --format=%s "origin/$BRANCH" 2>/dev/null || true)
           [ -z "$SUMMARY" ] && SUMMARY="$TITLE"
           BODY=$(printf '%s\n\nFixes #%s · [View the original request](%s/%s/issues/%s)' \
             "$SUMMARY" "$ISSUE" "$SERVER" "$REPO" "$ISSUE")
