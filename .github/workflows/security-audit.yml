@@ -29,6 +29,14 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
+      - name: Get a short-lived bot token (GitHub App)
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-issues: write
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -75,10 +83,11 @@ jobs:
       - name: Open a tracking issue for Claude to fix
         if: steps.audit.outputs.actionable != '0'
         env:
-          # A PAT (not the built-in GITHUB_TOKEN) so that creating the issue fires
-          # the `issues.opened` event that claude.yml's autolabel listens for — the
-          # default token deliberately does NOT trigger other workflows.
-          GH_TOKEN: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          # The bot's app token (not the built-in GITHUB_TOKEN) so that creating
+          # the issue fires the `issues.opened` event that claude.yml's autolabel
+          # listens for — the default token deliberately does NOT trigger other
+          # workflows; app tokens do.
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail

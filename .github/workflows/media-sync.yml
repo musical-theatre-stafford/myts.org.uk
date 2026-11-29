@@ -38,11 +38,20 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - name: Get a short-lived bot token (GitHub App)
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # PAT so the manifest branch can be pushed (contents: write)
-          token: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          # Bot app token so the manifest branch can be pushed and the PR opened.
+          token: ${{ steps.app.outputs.token }}
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -148,7 +157,7 @@ jobs:
 
       - name: Open a PR if the manifest changed
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
