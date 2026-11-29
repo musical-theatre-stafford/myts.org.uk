@@ -89,12 +89,19 @@ Repository settings should:
    you'll need an A record (or CNAME for `www`) pointing at GitHub Pages IPs.
    [Docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
 5. **Add the workflow secrets**: Settings → Secrets and variables → Actions →
-   New repository secret. Add two:
-   - `CLAUDE_CODE_OAUTH_TOKEN` — generate with `claude setup-token`. This runs
-     the action on your Claude Max/Pro subscription rather than API credits.
-   - `CLAUDE_GITHUB_TOKEN` — a fine-grained GitHub PAT scoped to this repo with
-     **Contents**, **Pull requests** and **Issues** write. Used for checkout and
-     Claude's branch/PR/comment operations.
+   New repository secret / variable:
+   - `CLAUDE_CODE_OAUTH_TOKEN` (secret) — generate with `claude setup-token`.
+     This runs the action on your Claude Max/Pro subscription rather than API
+     credits.
+   - `BOT_APP_ID` (variable) and `BOT_PRIVATE_KEY` (secret) — a GitHub App
+     installed on this repo only, with **Contents**, **Issues** and **Pull
+     requests** read & write and **no Workflows** permission. Every workflow
+     mints a short-lived token from it for checkout and Claude's
+     branch/PR/comment operations. Don't use a personal token here: an admin's
+     token can bypass branch protection.
+   - `GH_ATTACHMENT_TOKEN` (secret) — a **read-only** fine-grained PAT (public
+     repositories, read-only). Used only to download images dragged into
+     issues, which need a user token.
 6. **Invite marketing leads** as collaborators with **Write** role.
 7. **Test the workflow**: open an issue titled "Show: Test", body describing
    any fake show, and watch the Actions tab. Claude should comment on the

@@ -7,8 +7,13 @@ name: Claude handles issues
 # Auth:
 #   CLAUDE_CODE_OAUTH_TOKEN — Claude Max/Pro subscription token, generated with
 #     `claude setup-token` (uses the subscription, not API credits).
-#   CLAUDE_GITHUB_TOKEN — a fine-grained GitHub PAT scoped to this repo, used
-#     for checkout and Claude's branch/PR/comment operations.
+#   BOT_APP_ID / BOT_PRIVATE_KEY — the "MYTS site bot" GitHub App. Each job
+#     mints a short-lived (1 hour, revoked at job end) installation token for
+#     checkout and Claude's branch/PR/comment operations. The app is not an
+#     admin and has no Workflows permission, so a leaked token can't bypass
+#     branch protection or edit .github/workflows/.
+#   GH_ATTACHMENT_TOKEN — a read-only fine-grained PAT, used only to download
+#     issue attachments (those need a user token).
 
 on:
   issues:
@@ -29,7 +34,7 @@ concurrency:
 
 jobs:
   # When a NEW issue is opened by someone with write access, add the `claude`
-  # label. Adding it with the PAT fires an `issues.labeled` event, which triggers
+  # label. Adding it with the bot's app token fires an `issues.labeled` event, which triggers
   # the `claude` job below in tag mode (giving the proper branch+PR flow). This is
   # what makes "just open an issue -> Claude runs" work without anyone typing
   # @claude. The author permission check keeps random public-repo issues from
@@ -42,14 +47,26 @@ jobs:
     permissions:
       issues: write
     steps:
+      - name: Get a short-lived bot token (GitHub App)
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-issues: write
+
       - name: Add `claude` label if the issue author can write
         env:
-          GH_TOKEN: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
           ISSUE: ${{ github.event.issue.number }}
           AUTHOR: ${{ github.event.issue.user.login }}
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
         run: |
+          # Our own bot (e.g. the nightly security audit) counts as trusted.
+          if [ "$AUTHOR" = "$BOT" ]; then perm=write; else
           perm=$(gh api "repos/$REPO/collaborators/$AUTHOR/permission" -q '.permission' 2>/dev/null || echo none)
+          fi
           echo "Issue author $AUTHOR has '$perm' permission"
           case "$perm" in
             admin|write|maintain)
@@ -78,11 +95,48 @@ jobs:
       id-token: write
       actions: read
     steps:
+      - name: Get a short-lived bot token (GitHub App)
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
-          token: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          token: ${{ steps.app.outputs.token }}
+
+      # SECURITY: this repo is public, so anyone can comment on an issue. Claude
+      # only sees comments from people with write access (plus the bots that
+      # post on our behalf), so a stranger can't slip instructions into the
+      # thread. Note the issue BODY is still included — but only write-access
+      # authors trigger Claude automatically (see autolabel above).
+      - name: List trusted commenters
+        id: trusted
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BOT: ${{ steps.app.outputs.app-slug }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          users=$(gh api --paginate "repos/$REPO/collaborators?affiliation=all&per_page=100" \
+            -q '.[] | select(.permissions.push == true) | .login' | paste -sd, -)
+          echo "logins=${users},${BOT}[bot],claude[bot],github-actions[bot]" >> "$GITHUB_OUTPUT"
+
+      # SECURITY: stop ImageMagick fetching URLs (`convert https://…`), which
+      # would otherwise be a way to send data out of the runner. Local files
+      # and PDF→JPEG conversion still work.
+      - name: Lock down ImageMagick network access
+        run: |
+          for p in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do
+            [ -f "$p" ] || continue
+            sudo sed -i 's#</policymap>#  <policy domain="coder" rights="none" pattern="{URL,HTTP,HTTPS,FTP,MVG,MSL}" />\n  <policy domain="delegate" rights="none" pattern="{URL,HTTP,HTTPS,FTP}" />\n  <policy domain="path" rights="none" pattern="@*" />\n</policymap>#' "$p"
+          done
 
       # OCR toolchain for the `programme-metadata` skill (.claude/skills/…),
       # which turns a scanned programme PDF into on-page cast/crew data.
@@ -96,24 +150,31 @@ jobs:
 
       - name: Run Claude Code
         id: claude
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         env:
           # Exposed to Claude's shell so it can download issue attachments, which
           # live at github.com/user-attachments/... and require authentication
           # (they are NOT public, even on a public repo). See CLAUDE.md.
-          GH_ATTACHMENT_TOKEN: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          # SECURITY: a dedicated READ-ONLY token, separate from the bot's.
+          GH_ATTACHMENT_TOKEN: ${{ secrets.GH_ATTACHMENT_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
-          # curl: download images (issue attachments need the auth header above;
-          #   pasted public URLs don't). convert/magick: resize or convert an
-          #   asset to a web-friendly format when marketing supplies the wrong one.
-          # pdftoppm/pdftotext/tesseract/python3 + the skill's extract-text.sh:
-          #   the programme-metadata OCR skill. Without these on the allow-list,
-          #   the Action blocks them (no interactive approval in CI) and OCR fails.
-          # npm audit / npm audit fix: let Claude inspect and fix dependency
-          #   vulnerabilities raised by the nightly security-audit workflow.
-          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm install *),Bash(npm run *),Bash(npm audit),Bash(npm audit *),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(curl:*),Bash(convert:*),Bash(magick:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(tesseract:*),Bash(python3:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
+          github_token: ${{ steps.app.outputs.token }}
+          include_comments_by_actor: ${{ steps.trusted.outputs.logins }}
+          # The labels the autolabel job adds come from our own bot, so let it
+          # trigger runs. Only this one app — never '*'.
+          allowed_bots: ${{ steps.app.outputs.app-slug }}[bot]
+          # SECURITY: Claude reads untrusted text (issue threads, PDF contents),
+          # so the allow-list is kept deliberately narrow — no raw curl, no
+          # python3, no `npm install <anything>`, no arbitrary `npm run`.
+          # scripts/fetch-asset.sh: the only downloader (HTTPS GET, token only
+          #   sent to github.com/user-attachments, refuses credential-bearing URLs).
+          # convert/magick: resize or convert an asset (network access disabled
+          #   by the ImageMagick lock-down step above).
+          # pdftoppm/pdftotext + the skill's extract-text.sh: programme OCR (the
+          #   script runs tesseract/pypdf itself, so they aren't allowed directly).
+          # npm audit / npm audit fix: fix advisories raised by security-audit.yml.
+          claude_args: "--allowedTools 'Bash(npm ci),Bash(npm run build),Bash(npm audit),Bash(npm audit --json),Bash(npm audit fix),Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(scripts/fetch-asset.sh:*),Bash(./scripts/fetch-asset.sh:*),Bash(convert:*),Bash(magick:*),Bash(pdftoppm:*),Bash(pdftotext:*),Bash(.claude/skills/programme-metadata/scripts/extract-text.sh:*)'"
 
       # The action pushes a branch and posts a "Create PR" link but does NOT open
       # the PR itself. Open it automatically so the flow is hands-off end to end:
@@ -122,16 +183,14 @@ jobs:
       # empty unless Claude actually created a branch, so nothing opens on a no-op
       # (e.g. a question-only reply). Issue title/number go through env vars, not
       # inline ${{ }}, so a crafted issue title can't inject shell.
-      # Opening a PR from a workflow needs ONE of: (a) repo setting
-      # "Allow GitHub Actions to create and approve pull requests" ON (for the
-      # built-in GITHUB_TOKEN used here), or (b) a PAT with Pull requests: write
-      # (our fine-grained PAT currently lacks it). Until one is in place this step
-      # is a NO-OP-on-failure: it logs a warning but does not fail the run, and the
-      # action's own "Create PR" link in Claude's comment still works.
+      # Opened with the bot's app token (Pull requests: write), so the repo
+      # setting "Allow GitHub Actions to create and approve pull requests" can
+      # stay OFF. If this step fails it only warns; the action's own
+      # "Create PR" link in Claude's comment still works.
       - name: Open the pull request for Claude's branch
         if: steps.claude.outputs.branch_name != '' && (github.event_name == 'issues' || github.event_name == 'issue_comment')
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
           SERVER: ${{ github.server_url }}
           BRANCH: ${{ steps.claude.outputs.branch_name }}
@@ -162,4 +221,4 @@ jobs:
             --title "$TITLE" \
             --body "$BODY" \
             $ASSIGN \
-            || echo "::warning::Couldn't auto-open the PR (needs 'Allow GitHub Actions to create and approve pull requests' in Settings → Actions → General, or a PAT with Pull requests: write). Branch $BRANCH is pushed and the 'Create PR' link on the issue still works."
+            || echo "::warning::Couldn't auto-open the PR. Branch $BRANCH is pushed and the 'Create PR' link on the issue still works."

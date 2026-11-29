@@ -10,6 +10,7 @@ import photoManifest from '../../data/photo-manifest.json';
 import nodaData from '../../data/noda.json';
 import nodaReports from '../../data/noda-reports.json';
 import { MEDIA, SITE } from '../../consts';
+import { jsonLd } from '../../utils/jsonLd';
 
 const programmeFiles = import.meta.glob('../../data/archive/*.json', { eager: true });
 
@@ -78,7 +79,7 @@ const eventSchema = {
 };
 ---
 <BaseLayout title={show.data.title} description={show.data.blurb ?? `${show.data.title} at ${show.data.venue}, ${dateLabel}`} ogImage={posterUrl}>
-  <script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(eventSchema)} />
   <section class="section">
     <div class="container">
       <p class="breadcrumb"><a href="/shows/">&larr; All shows</a></p>

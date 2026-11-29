@@ -1,0 +1,20 @@
+# Dependabot — keeps the SHA-pinned GitHub Actions in .github/workflows/ up to
+# date. Once a month it opens ONE grouped PR bumping each pinned commit (and
+# its "# vN" comment). Those PRs touch workflows, so CODEOWNERS requires
+# @rogerfoxcroft's review before they can merge.
+#
+# npm is deliberately not included: the nightly security-audit workflow already
+# raises vulnerable dependencies for Claude to fix.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
+    labels: ["dependencies"]

@@ -1,6 +1,6 @@
 name: Nightly security audit
 
-# Runs `npm audit` each night. If there are high/critical vulnerabilities in the
+# Runs `npm audit` each night. If there are moderate/high/critical vulnerabilities in the
 # dependencies, it opens ONE tracking issue labelled `security`. That issue is
 # picked up by claude.yml (its autolabel adds `claude`), so Claude fixes the
 # vulnerabilities and opens a PR. Because the fix changes package-lock.json —
@@ -9,9 +9,9 @@ name: Nightly security audit
 # handling there). So: audit → issue → Claude PR → Roger signs off.
 #
 # Deduped: it won't raise a second issue while a `security` one is still open.
-# Only high + critical are treated as actionable (moderate/low are reported in
-# the body but don't, on their own, raise an issue) — adjust THRESHOLD_SEVERITIES
-# below if you want to include moderate.
+# Moderate, high and critical are treated as actionable (low is reported in
+# the body but doesn't, on its own, raise an issue) — adjust the `actionable`
+# sum below to change that.
 
 on:
   workflow_dispatch: {}
@@ -29,13 +29,21 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
+      - name: Get a short-lived bot token (GitHub App)
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-issues: write
+
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 1
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22
 
@@ -51,20 +59,20 @@ jobs:
           let a = {};
           try { a = JSON.parse(fs.readFileSync('/tmp/audit.json', 'utf8')); } catch {}
           const counts = (a.metadata && a.metadata.vulnerabilities) || {};
-          const actionable = (counts.high || 0) + (counts.critical || 0);
+          const actionable = (counts.moderate || 0) + (counts.high || 0) + (counts.critical || 0);
 
           const sevLines = ['critical', 'high', 'moderate', 'low', 'info']
             .filter((s) => counts[s]).map((s) => `- **${s}**: ${counts[s]}`);
           const advs = a.vulnerabilities || {};
           const detail = Object.values(advs)
-            .filter((v) => v.severity === 'high' || v.severity === 'critical')
+            .filter((v) => ['moderate', 'high', 'critical'].includes(v.severity))
             .map((v) => `- \`${v.name}\` — **${v.severity}** (affected: ${v.range || '?'}) — ${v.fixAvailable ? 'fix available' : 'no automatic fix'}`);
 
           const md = [
             '**Severity counts**',
             sevLines.join('\n') || '- none',
             '',
-            '**High / critical advisories**',
+            '**Moderate / high / critical advisories**',
             detail.join('\n') || '- (see the full `npm audit` output)',
           ].join('\n');
           fs.writeFileSync('/tmp/summary.md', md);
@@ -75,10 +83,11 @@ jobs:
       - name: Open a tracking issue for Claude to fix
         if: steps.audit.outputs.actionable != '0'
         env:
-          # A PAT (not the built-in GITHUB_TOKEN) so that creating the issue fires
-          # the `issues.opened` event that claude.yml's autolabel listens for — the
-          # default token deliberately does NOT trigger other workflows.
-          GH_TOKEN: ${{ secrets.CLAUDE_GITHUB_TOKEN }}
+          # The bot's app token (not the built-in GITHUB_TOKEN) so that creating
+          # the issue fires the `issues.opened` event that claude.yml's autolabel
+          # listens for — the default token deliberately does NOT trigger other
+          # workflows; app tokens do.
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -92,7 +101,7 @@ jobs:
           fi
 
           SUMMARY=$(cat /tmp/summary.md)
-          BODY=$(printf 'The nightly security audit found **high/critical vulnerabilities** in the site'\''s dependencies.\n\n%s\n\n---\n\n@claude please fix these: update the affected dependencies (prefer the smallest safe bump), and run `npm run build` to check nothing breaks. Call out any change that needs a major version bump.\n\nThese are infrastructure changes, so the resulting PR will wait for Roger'\''s sign-off (CODEOWNERS on `package-lock.json`) and be assigned to him.\n\n_Raised automatically by the nightly security audit._' "$SUMMARY")
+          BODY=$(printf 'The nightly security audit found **moderate/high/critical vulnerabilities** in the site'\''s dependencies.\n\n%s\n\n---\n\n@claude please fix these: update the affected dependencies (prefer the smallest safe bump), and run `npm run build` to check nothing breaks. Call out any change that needs a major version bump.\n\nThese are infrastructure changes, so the resulting PR will wait for Roger'\''s sign-off (CODEOWNERS on `package-lock.json`) and be assigned to him.\n\n_Raised automatically by the nightly security audit._' "$SUMMARY")
 
           gh issue create --repo "$REPO" \
             --title "Security: dependency vulnerabilities found ($(date -u +%Y-%m-%d))" \
