@@ -4,6 +4,11 @@
 #
 # Usage:
 #   scripts/fetch-asset.sh <https-url> <destination-path>
+#   scripts/fetch-asset.sh /tmp/github-images/<file> <destination-path>
+#
+# The second form copies an image the Claude action has ALREADY downloaded:
+# images dragged into an issue are fetched by the action itself and appear in
+# the issue text as /tmp/github-images/... paths, not web links.
 #
 # Why a wrapper instead of plain `curl`: the bot reads untrusted text (issue
 # comments, PDF contents), so a raw `curl` permission would let an injected
@@ -19,12 +24,14 @@
 
 set -euo pipefail
 
-URL="${1:?usage: fetch-asset.sh <https-url> <destination>}"
-DEST="${2:?usage: fetch-asset.sh <https-url> <destination>}"
+URL="${1:?usage: fetch-asset.sh <https-url | /tmp/github-images/file> <destination>}"
+DEST="${2:?usage: fetch-asset.sh <https-url | /tmp/github-images/file> <destination>}"
+IMAGES_DIR=/tmp/github-images
 
 case "$URL" in
-  https://*) ;;
-  *) echo "refused: only https:// URLs are allowed" >&2; exit 1 ;;
+  https://*) MODE=download ;;
+  "$IMAGES_DIR"/*) MODE=copy ;;
+  *) echo "refused: source must be an https:// URL or a file in $IMAGES_DIR" >&2; exit 1 ;;
 esac
 
 TOKEN="${GH_ATTACHMENT_TOKEN:-}"
@@ -51,9 +58,23 @@ case "$DEST_DIR" in
   */.git|*/.git/*) echo "refused: cannot write into .git" >&2; exit 1 ;;
 esac
 
+OUT="$DEST_DIR/$(basename "$DEST")"
+
+if [ "$MODE" = copy ]; then
+  # Resolve symlinks/.. and insist the real file is still inside IMAGES_DIR.
+  SRC="$(cd "$(dirname "$URL")" 2>/dev/null && pwd -P)/$(basename "$URL")"
+  REAL_IMAGES="$(cd "$IMAGES_DIR" 2>/dev/null && pwd -P)" || { echo "refused: $IMAGES_DIR does not exist" >&2; exit 1; }
+  case "$SRC" in "$REAL_IMAGES"/*) ;; *) echo "refused: source is outside $IMAGES_DIR" >&2; exit 1 ;; esac
+  [ -f "$SRC" ] && [ ! -L "$SRC" ] || { echo "refused: not a regular file: $URL" >&2; exit 1; }
+  [ "$(wc -c < "$SRC")" -le 52428800 ] || { echo "refused: file is over 50 MB" >&2; exit 1; }
+  cp "$SRC" "$OUT"
+  echo "saved $OUT ($(wc -c < "$OUT" | tr -d ' ') bytes)"
+  exit 0
+fi
+
 CURL=(curl -sS --fail -L --proto '=https' --proto-redir '=https'
       --max-redirs 5 --max-time 180 --max-filesize 52428800
-      -o "$DEST_DIR/$(basename "$DEST")")
+      -o "$OUT")
 
 if [[ "$URL" == https://github.com/user-attachments/* ]]; then
   [ -n "$TOKEN" ] || { echo "GH_ATTACHMENT_TOKEN is not set" >&2; exit 1; }
@@ -62,4 +83,4 @@ else
   "${CURL[@]}" "$URL"
 fi
 
-echo "saved $DEST_DIR/$(basename "$DEST") ($(wc -c < "$DEST_DIR/$(basename "$DEST")" | tr -d ' ') bytes)"
+echo "saved $OUT ($(wc -c < "$OUT" | tr -d ' ') bytes)"
