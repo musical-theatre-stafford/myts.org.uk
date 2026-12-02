@@ -21,7 +21,12 @@ name: Sync media (Google Drive → R2)
 #   Secrets:   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: 'Rebuild all thumbnails + the manifest even if no originals changed (use to recover from a failed run)'
+        type: boolean
+        default: false
   schedule:
     - cron: '20 3 * * *'   # nightly ~03:20 UTC (03:20 GMT / 04:20 BST)
 
@@ -106,6 +111,8 @@ jobs:
           RCLONE_CONFIG_R2_ACL: private
           RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
           MEDIA_PATH: ${{ vars.GDRIVE_MEDIA_PATH }}
+          # Empty on scheduled runs (no inputs), so only a manual tick forces it.
+          FORCE_REBUILD: ${{ inputs.rebuild }}
         run: |
           set -euo pipefail
 
@@ -136,7 +143,10 @@ jobs:
 
           CHANGES=$(grep -cE ': (Copied|Deleted|Updated)' /tmp/orig.log || true)
           echo "Originals added/updated/removed this run: $CHANGES"
-          if [ "$CHANGES" -eq 0 ]; then
+          # A run whose originals mirrored but whose thumbnail step then failed
+          # leaves R2 "up to date", so later nights see 0 changes and never
+          # rebuild — a manual run with `rebuild` ticked catches that up.
+          if [ "$CHANGES" -eq 0 ] && [ "$FORCE_REBUILD" != "true" ]; then
             echo "Nothing changed in the Shared Drive — R2 already matches, no thumbnail/manifest work needed."
             exit 0
           fi

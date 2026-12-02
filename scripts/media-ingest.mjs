@@ -23,7 +23,7 @@
  *           manifest = src/data/photo-manifest.json
  */
 import sharp from 'sharp';
-import { readdir, mkdir, writeFile, readFile, stat } from 'node:fs/promises';
+import { readdir, mkdir, writeFile, readFile, stat, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -91,9 +91,20 @@ async function processShow(slug) {
     if (!FORCE && existsSync(thumbOut) && existsSync(dispOut)) {
       skipped++;
     } else {
-      const base = sharp(src).rotate(); // honour EXIF orientation
-      await base.clone().resize(THUMB, THUMB, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(thumbOut);
-      await base.clone().resize(DISPLAY, DISPLAY, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(dispOut);
+      // A file can have a readable header but corrupt image data, which only
+      // fails here at decode time. Skip it (and drop any half-written output)
+      // rather than let one bad photo abort the whole run for every show.
+      try {
+        const base = sharp(src).rotate(); // honour EXIF orientation
+        await base.clone().resize(THUMB, THUMB, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(thumbOut);
+        await base.clone().resize(DISPLAY, DISPLAY, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(dispOut);
+      } catch (e) {
+        await rm(thumbOut, { force: true });
+        await rm(dispOut, { force: true });
+        console.warn(`  ! skip corrupt ${slug}/${file}: ${e.message}`);
+        if (process.env.GITHUB_ACTIONS) console.log(`::warning::Skipped corrupt photo ${slug}/${file} — replace it in the Shared Drive`);
+        continue;
+      }
       made++;
     }
     // record ORIGINAL dimensions (respect orientation) for layout/lightbox
