@@ -1,0 +1,549 @@
+{
+  "$schema_version": 1,
+  "show": {
+    "title": "The Wizard of Oz",
+    "year": 2008,
+    "organisation": "MYTS",
+    "organisation_name_at_time": "Musical Youth Theatre Stafford (part of Stafford & District Operatic Society)",
+    "venue": "Stafford Gatehouse Theatre",
+    "dates": "9-11 July 2008",
+    "dates_note": "The programme does not print the run dates; taken from the site's existing show listing.",
+    "book": [
+      "L. Frank Baum"
+    ],
+    "music": [
+      "Harold Arlen"
+    ],
+    "lyrics": [
+      "E.Y. Harburg"
+    ],
+    "based_on": "The Wonderful Wizard of Oz by L. Frank Baum; adapted by John Kane from the MGM motion picture screenplay, with music and lyrics of the MGM motion picture score",
+    "licensor": "MusicScope",
+    "notable": "MYTS's first full-scale production, following the We MYTS Sing! concert in 2007."
+  },
+  "source": {
+    "pdf": "programme.pdf",
+    "pdf_bytes": 15654110,
+    "extracted_from_pages": 16,
+    "extraction_method": "OCR (scanned PDF, no embedded text), with the cast, orchestra, musical numbers and officials pages checked by directly reading the page images.",
+    "note": "Pages 10-11 are photo pages (The Lullaby League, The Winkies) with no names. Page 16 is an advert for SDOS's Crazy for You (14-18 October 2008)."
+  },
+  "cast": [
+    {
+      "character": "Dorothy Gale",
+      "performer": "Kelly Slade"
+    },
+    {
+      "character": "Aunt Em / Glinda",
+      "performer": "Amelia Shackleton"
+    },
+    {
+      "character": "Uncle Henry / Gatekeeper to Oz",
+      "performer": "Thomas Slade",
+      "note": "Billed as 'Tom Slade'; full name as used in other MYTS programmes."
+    },
+    {
+      "character": "Miss Gultch / Wicked Witch of the West",
+      "performer": "Imogen Bloxham"
+    },
+    {
+      "character": "Hunk / Scarecrow",
+      "performer": "Scott Bagnall"
+    },
+    {
+      "character": "Hickory / Tinman",
+      "performer": "Oliver Bennett"
+    },
+    {
+      "character": "Zeke / Lion",
+      "performer": "Stephanie Golding"
+    },
+    {
+      "character": "Professor Marvel / The Wizard of Oz",
+      "performer": "Tim Downes"
+    },
+    {
+      "character": "Mayor of Munchkin City",
+      "performer": "Milly Yates"
+    },
+    {
+      "character": "The Barrister",
+      "performer": "Emily Phillips"
+    },
+    {
+      "character": "The Coroner",
+      "performer": "Gemma Cairns Smith"
+    },
+    {
+      "character": "Leader of the Winkies",
+      "performer": "Lucy Matthews"
+    }
+  ],
+  "ensemble": {
+    "lullaby_league_and_monkeys": [
+      "Amber Walton",
+      "Alex Smith",
+      "Eloise Beeching"
+    ],
+    "lollypop_guild": [
+      "Ella May Loveridge",
+      "Shani Swift",
+      "Rebecca Waldron"
+    ],
+    "singing_crows": [
+      "Holly Musgrave",
+      "Emily Kimber",
+      "Sophie Cartmail",
+      "Niamh Flynn",
+      "Amy Matthews",
+      "Emily Phillips"
+    ],
+    "singing_trees": [
+      "Sarah Russell",
+      "Rebecca Bate",
+      "Lilly Laing",
+      "Carly Richardson",
+      "Jenny Bunn",
+      "Hannah Hurley"
+    ],
+    "teachers": [
+      "Alice Paton",
+      "Sarah Cambridge"
+    ],
+    "poppies": [
+      "Katrin Denson",
+      "Charlie Bishop",
+      "Hannah Riley",
+      "Samantha Wylie",
+      "Eve Phillips",
+      "Hannah Lilburne",
+      "Chloe Bradshaw",
+      "Natalie Bradshaw",
+      "Lauren Moseley",
+      "Rhea Singhera",
+      "Amy Oakden"
+    ],
+    "winkies": [
+      "Jeevan Bhangu",
+      "Sian Birch",
+      "Emma Brown",
+      "George Bunn",
+      "Joseph Cartmail",
+      "Emily Cartmail",
+      "Thomas Hawley",
+      "Bethany Knott",
+      "Hannah Musgrave",
+      "Georgina Williams",
+      "Jasmine Erdwin",
+      "Emily Illingworth"
+    ],
+    "emerald_city_people_and_munchkins": [
+      "Amber Walton",
+      "Alex Smith",
+      "Eloise Beeching",
+      "Ella May Loveridge",
+      "Shani Swift",
+      "Rebecca Waldron",
+      "Holly Musgrave",
+      "Emily Kimber",
+      "Sophie Cartmail",
+      "Niamh Flynn",
+      "Amy Matthews",
+      "Sarah Russell",
+      "Rebecca Bate",
+      "Lilly Laing",
+      "Carly Richardson",
+      "Jenny Bunn",
+      "Hannah Hurley",
+      "Alice Paton",
+      "Sarah Cambridge",
+      "Katrin Denson",
+      "Charlie Bishop",
+      "Hannah Riley",
+      "Samantha Wylie",
+      "Eve Phillips",
+      "Hannah Lilburne",
+      "Chloe Bradshaw",
+      "Emma Brown",
+      "Natalie Bradshaw",
+      "Lauren Moseley",
+      "Amy Oakden",
+      "Jeevan Bhangu",
+      "Sian Birch",
+      "George Bunn",
+      "Joseph Cartmail",
+      "Emily Cartmail",
+      "Thomas Hawley",
+      "Bethany Knott",
+      "Hannah Musgrave",
+      "Georgina Williams",
+      "Jasmine Erdwin",
+      "Emily Illingworth"
+    ]
+  },
+  "band": {
+    "musicians": [
+      {
+        "instrument": "Piano",
+        "player": "Steve Crossland"
+      },
+      {
+        "instrument": "Percussion",
+        "player": "Andrew Ridal"
+      },
+      {
+        "instrument": "Violin",
+        "player": "Sean Omer"
+      },
+      {
+        "instrument": "Double Bass",
+        "player": "Jonathan Williams"
+      },
+      {
+        "instrument": "Reeds",
+        "player": "Calum Robarts"
+      },
+      {
+        "instrument": "Reeds",
+        "player": "Ellen Hanmer"
+      },
+      {
+        "instrument": "Horns",
+        "player": "Trevor Stacey"
+      },
+      {
+        "instrument": "Horns",
+        "player": "Bill Moss"
+      }
+    ],
+    "note": "Billed as 'Orchestra' in the programme."
+  },
+  "production_team": [
+    {
+      "role": "Director",
+      "person": "Andrew Talbot"
+    },
+    {
+      "role": "Music Director",
+      "person": "Peter Godfrey"
+    },
+    {
+      "role": "Choreographer",
+      "person": "Katie Hayes"
+    },
+    {
+      "role": "Musical Assistant",
+      "person": "Diane Bowen"
+    },
+    {
+      "role": "Stage Director",
+      "person": "Helen Downes",
+      "note": "and team"
+    },
+    {
+      "role": "Rehearsal Pianists",
+      "people": [
+        "Diane Bowen",
+        "Steve Crossland",
+        "Laura Foxcroft",
+        "Tim Johnson",
+        "Roger Foxcroft"
+      ]
+    },
+    {
+      "role": "Wardrobe",
+      "person": "Lyn Clarke"
+    },
+    {
+      "role": "Make-Up",
+      "person": "Ruby Ashton",
+      "note": "and team"
+    },
+    {
+      "role": "Properties",
+      "person": "Michelle Cox"
+    },
+    {
+      "role": "Audio/Visual",
+      "person": "Andrew Ridal"
+    },
+    {
+      "role": "Publicity",
+      "people": [
+        "Michelle Cox",
+        "Calum Robarts",
+        "Andrew Ridal",
+        "Jane Winton",
+        "Claire Saunders",
+        "David Slade"
+      ]
+    },
+    {
+      "role": "Sponsorship",
+      "person": "Gordon Sanders"
+    },
+    {
+      "role": "Costumes",
+      "people": [
+        "Lyn Clarke",
+        "Trio Entertainment"
+      ]
+    },
+    {
+      "role": "Raffle Organiser",
+      "person": "Cath Jackson"
+    },
+    {
+      "role": "Programme (compiled)",
+      "person": "Claire Saunders"
+    },
+    {
+      "role": "Programme Photographs",
+      "person": "Mark Sproston"
+    },
+    {
+      "role": "Programme Printing",
+      "person": "John Leigh Printers, Stafford"
+    }
+  ],
+  "society_officers": {
+    "MYTS Committee": {
+      "Chairman": "Tim Downes",
+      "Vice-Chairman": "Diane Bowen",
+      "Secretary": "Katie Hayes",
+      "Treasurer": "Louise Cope",
+      "Committee Members": [
+        "Ben Biddle",
+        "Michelle Cox",
+        "Andrew Ridal",
+        "David Slade",
+        "Calum Robarts",
+        "Hazel Sproston"
+      ]
+    },
+    "SDOS (parent society)": {
+      "President": "Mavis Lockley",
+      "Chairman": "Mark Sproston",
+      "Vice-Chairman": "Sue Zurawiel",
+      "Honorary Secretary": "Julia Waterfall",
+      "Assistant Secretary": "Stewart Bishop",
+      "Treasurer": "Helen Downes",
+      "Assistant Treasurer": "Ruby Ashton",
+      "Ticket Secretary": "Ron Jackson",
+      "Membership Secretary": "Sarah Bishop",
+      "Press Officer": "Claire Saunders",
+      "Committee Members": [
+        "Pauline Bradbury",
+        "Andrew Ridal",
+        "Calum Robarts",
+        "Sally Carr"
+      ]
+    },
+    "Patron": "John Wood"
+  },
+  "gatehouse_theatre_officials": [
+    {
+      "role": "Head of Leisure",
+      "person": "Adam Hill"
+    },
+    {
+      "role": "Administration & Development Manager",
+      "person": "Lynn Elkin"
+    },
+    {
+      "role": "Artistic Programme Manager",
+      "person": "Derrick Gask"
+    },
+    {
+      "role": "Operations Manager",
+      "person": "Stuart Boyd"
+    },
+    {
+      "role": "Press & Marketing Officer",
+      "person": "Justine Watkins"
+    },
+    {
+      "role": "Technical Manager",
+      "person": "Ken Moore"
+    },
+    {
+      "role": "House Manager",
+      "person": "Suzanne Bradbury"
+    },
+    {
+      "role": "Administration Assistant",
+      "person": "Denise Tomlin"
+    }
+  ],
+  "musical_numbers": {
+    "act_1": [
+      {
+        "title": "Over the Rainbow",
+        "performers": [
+          "Dorothy"
+        ]
+      },
+      {
+        "title": "Ding Dong! The Witch Is Dead",
+        "performers": [
+          "Glinda",
+          "Dorothy",
+          "The Munchkins"
+        ]
+      },
+      {
+        "title": "Follow the Yellow Brick Road",
+        "performers": [
+          "The Munchkins"
+        ]
+      },
+      {
+        "title": "If I Only Had a Brain",
+        "performers": [
+          "Scarecrow",
+          "Dorothy",
+          "Crows"
+        ]
+      },
+      {
+        "title": "We're Off to See the Wizard",
+        "performers": [
+          "Scarecrow",
+          "Dorothy"
+        ]
+      },
+      {
+        "title": "If I Only Had a Heart",
+        "performers": [
+          "Tinman",
+          "Dorothy",
+          "Trees"
+        ]
+      },
+      {
+        "title": "We're Off to See the Wizard",
+        "performers": [
+          "Tinman",
+          "Scarecrow",
+          "Dorothy"
+        ]
+      },
+      {
+        "title": "If I Only Had the Nerve",
+        "performers": [
+          "Lion",
+          "Dorothy",
+          "Scarecrow",
+          "Tinman"
+        ]
+      },
+      {
+        "title": "We're Off to See the Wizard",
+        "performers": [
+          "Lion",
+          "Dorothy",
+          "Tinman",
+          "Scarecrow"
+        ]
+      },
+      {
+        "title": "Poppies",
+        "performers": [
+          "Chorus",
+          "Glinda",
+          "Scarecrow",
+          "Tinman",
+          "Lion",
+          "Dorothy"
+        ]
+      }
+    ],
+    "act_2": [
+      {
+        "title": "Entr'acte",
+        "performers": [
+          "The Company"
+        ]
+      },
+      {
+        "title": "Merry Old Land of Oz",
+        "performers": [
+          "Dorothy",
+          "Scarecrow",
+          "Tinman",
+          "Lion",
+          "Guard",
+          "Chorus"
+        ]
+      },
+      {
+        "title": "March of the Winkies",
+        "performers": [
+          "The Winkies"
+        ]
+      },
+      {
+        "title": "Reprise: Winkies March",
+        "performers": [
+          "The Winkies",
+          "Scarecrow",
+          "Tinman",
+          "Lion"
+        ]
+      },
+      {
+        "title": "Reprise: Over the Rainbow",
+        "performers": [
+          "Dorothy"
+        ]
+      },
+      {
+        "title": "Reprise: Ding Dong! The Witch Is Dead",
+        "performers": [
+          "The Winkies"
+        ]
+      },
+      {
+        "title": "Finale Act 2",
+        "performers": [
+          "The Ensemble"
+        ]
+      }
+    ]
+  },
+  "page_sponsors": [
+    "The Golding family",
+    "The Hayes family",
+    "The Bowen family",
+    "The Slade family",
+    "The finance staff at Drake Hall",
+    "Louise Cope"
+  ],
+  "farewells": [
+    {
+      "name": "Louise Cope",
+      "role": "MYTS Treasurer",
+      "note": "Thanked in the acknowledgements 'for all the hard work she has put into MYTS. Sorry you're leaving!'"
+    }
+  ],
+  "sponsors_and_thanks": [
+    "Parents who have helped backstage",
+    "Louise Cope",
+    "MYTS committee",
+    "Staff of Stafford Gatehouse",
+    "Headmaster and staff at John Wheeldon School, Stafford",
+    "The stewards and programme sellers",
+    "All who helped with this production",
+    "Our audience",
+    "Travis Perkins, Dulux Decorator Centres, Wickes and Jewson",
+    "Simon and Jean Cox",
+    "Staffordshire County Council (Staffordshire Arts Grant 2008-09)"
+  ],
+  "context_notes": [
+    "MYTS's first full-scale production, after six months of rehearsal, following the We MYTS Sing! concert the previous year (Chairman's welcome).",
+    "The programme carries a good-luck message from Matthew Kelly, who played the Tin Man in 1977 and the Wicked Witch of the West the year before.",
+    "Tim Downes, MYTS Chairman, also played Professor Marvel / The Wizard of Oz.",
+    "Choreographer Katie Hayes's second show with MYTS, after We MYTS Sing!",
+    "Principals Milly Yates, Emily Phillips, Gemma Cairns Smith and Lucy Matthews are not repeated in the Emerald City People & Munchkins list (they are credited in the cast); the programme prints Emma Brown twice in that list, listed once here."
+  ]
+}

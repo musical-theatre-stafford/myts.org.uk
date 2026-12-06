@@ -24,6 +24,25 @@ const ensembleKey = Object.keys(data).find(
 );
 const ensemble = ensembleKey ? data[ensembleKey] : [];
 
+// Some shows bill the ensemble in named groups (e.g. "singing_crows": [...]).
+// Turn each key into a readable heading: "lollypop_guild" -> "Lollypop Guild".
+const SMALL_WORDS = new Set(['of', 'the', 'a', 'in', 'on']);
+const groupLabel = (key) =>
+  key
+    .split('_')
+    .map((w, i) => {
+      if (w === 'and') return '&';
+      if (/^(myts|mts)$/i.test(w)) return w.toUpperCase();
+      if (i > 0 && SMALL_WORDS.has(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
+    .join(' ');
+const groupedSource =
+  data.ensemble && !Array.isArray(data.ensemble) && typeof data.ensemble === 'object' ? data.ensemble : {};
+const ensembleGroups = Object.entries(groupedSource)
+  .filter(([, v]) => Array.isArray(v) && v.length > 0 && typeof v[0] === 'string')
+  .map(([k, v]) => ({ label: groupLabel(k), names: v }));
+
 const bandArr = data.band?.musicians ?? data.orchestra ?? data.cast_band ?? [];
 const band = (Array.isArray(bandArr) ? bandArr : []).map((m) => ({
   label: m.instrument ?? m.role ?? m.section ?? '',
@@ -77,6 +96,20 @@ const notes = Array.isArray(data.context_notes) ? data.context_notes : [];
     <div class="prog-block">
       <h3>Ensemble &amp; chorus</h3>
       <p class="names">{ensemble.join(' · ')}</p>
+    </div>
+  )}
+
+  {ensemble.length === 0 && ensembleGroups.length > 0 && (
+    <div class="prog-block">
+      <h3>Ensemble &amp; chorus</h3>
+      <div class="groups">
+        {ensembleGroups.map((g) => (
+          <div class="group">
+            <h4>{g.label}</h4>
+            <p class="names">{g.names.join(' · ')}</p>
+          </div>
+        ))}
+      </div>
     </div>
   )}
 
@@ -156,6 +189,8 @@ const notes = Array.isArray(data.context_notes) ? data.context_notes : [];
   .pair dt { color: var(--myts-muted); margin: 0; }
   .pair dd { margin: 0; text-align: right; font-weight: 500; }
   .names { color: var(--myts-text); line-height: 1.8; font-size: 0.9rem; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 1.5rem; }
+  .group .names { margin: 0 0 0.5rem; }
   .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
   .acts ol { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
   .acts .perf { color: var(--myts-muted); }
