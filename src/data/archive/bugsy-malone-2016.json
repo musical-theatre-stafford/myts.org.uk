@@ -1,0 +1,595 @@
+{
+  "$schema_version": 1,
+  "show": {
+    "title": "Bugsy Malone",
+    "year": 2016,
+    "organisation": "MYTS",
+    "organisation_name_at_time": "Musical Youth Theatre Stafford (part of Stafford and District Operatic Society)",
+    "venue": "Stafford Gatehouse Theatre",
+    "dates": "6-9 July 2016",
+    "book": [
+      "Alan Parker"
+    ],
+    "music_and_lyrics": [
+      "Paul Williams"
+    ],
+    "licensor": "Warner / Chappell Music Ltd, administered by Boosey & Hawkes",
+    "programme_type": "Newspaper-style programme ('The Bugsy Bugle')"
+  },
+  "source": {
+    "pdf": "programme.pdf",
+    "pdf_bytes": 32617701,
+    "pdf_created": "2026-12-07",
+    "extracted_from_pages": 16,
+    "extraction_method": "OCR (scanned PDF, no embedded text), with the cast, band and acknowledgements pages read directly from the page images.",
+    "note": "Pages 4-5 are in-character newspaper stories and joke adverts; page 11 is a ten-year history of MYTS; pages 12-16 are adverts, a competition and good-luck messages."
+  },
+  "cast": [
+    {
+      "character": "Bugsy Malone",
+      "performer": "Joshua Bennett"
+    },
+    {
+      "character": "Blousey Brown",
+      "performer": "Cassie Curno"
+    },
+    {
+      "character": "Fat Sam",
+      "performer": "Sam Simkin"
+    },
+    {
+      "character": "Tallulah",
+      "performer": "Anisa Hussein"
+    },
+    {
+      "character": "Dandy Dan",
+      "performer": "Jack Anthony"
+    },
+    {
+      "character": "Fizzy",
+      "performer": "Olivia Wilson"
+    },
+    {
+      "character": "Lena",
+      "performer": "Freya Perry"
+    },
+    {
+      "character": "Cagey Joe",
+      "performer": "Charlie Bishop"
+    },
+    {
+      "character": "Leroy Smith",
+      "performer": "Jaylan Hussein"
+    },
+    {
+      "character": "Captain Smolsky",
+      "performer": "Cydney Beech",
+      "note": "Printed 'Captain Smolksky'."
+    },
+    {
+      "character": "O'Dreary",
+      "performer": "Robbie Strang"
+    },
+    {
+      "character": "Babyface",
+      "performer": "Eliza Wilkinson"
+    },
+    {
+      "character": "Bangles",
+      "performer": "Beatrice Wilkinson"
+    },
+    {
+      "character": "Tillie",
+      "performer": "Zoe Lawton-Allen"
+    },
+    {
+      "character": "Velma",
+      "performer": "Lucy Travers"
+    },
+    {
+      "character": "Dotty",
+      "performer": "Ellie Marshall"
+    },
+    {
+      "character": "Loretta",
+      "performer": "Charlotte Tatler"
+    },
+    {
+      "character": "Knuckles",
+      "performer": "Thomas Hawley"
+    },
+    {
+      "character": "Ritzy",
+      "performer": "Alex Young"
+    },
+    {
+      "character": "Snake Eyes",
+      "performer": "Charlie Allan-Smith"
+    },
+    {
+      "character": "Angelo",
+      "performer": "George Brown"
+    },
+    {
+      "character": "Louis",
+      "performer": "Matthew Murray"
+    },
+    {
+      "character": "Diamond Jim",
+      "performer": "Jack Saunders"
+    },
+    {
+      "character": "Doodle",
+      "performer": "Emily Lunt"
+    },
+    {
+      "character": "Bronx Charlie",
+      "performer": "Jennifer Kendall"
+    },
+    {
+      "character": "Shoulders",
+      "performer": "Alicia Cortes-Pooler"
+    },
+    {
+      "character": "Benny Lee",
+      "performer": "Erika Withers"
+    },
+    {
+      "character": "Yonkers",
+      "performer": "Samantha Blundy"
+    },
+    {
+      "character": "Big Toni",
+      "performer": "Millie Fuller"
+    },
+    {
+      "character": "Louella: Dandy Dan's Wife",
+      "performer": "Lydia Thompson"
+    },
+    {
+      "character": "Roxy Robinson",
+      "performer": "Isaac Curno"
+    },
+    {
+      "character": "Saxophonist",
+      "performer": "Megan Richardson"
+    },
+    {
+      "character": "Paperboy",
+      "performer": "Benjamin Wood"
+    },
+    {
+      "character": "Radio Announcer",
+      "performer": "Jasmine Gardner"
+    },
+    {
+      "character": "Café Owner",
+      "performer": "Tabitha Carr"
+    },
+    {
+      "character": "Razamataz",
+      "performer": "Rosie Wilkes"
+    },
+    {
+      "character": "English Reporter",
+      "performer": "Aislinn Humphries"
+    },
+    {
+      "character": "Shady",
+      "performer": "Isabella Beech"
+    },
+    {
+      "character": "Butler",
+      "performer": "Emily Fowler"
+    },
+    {
+      "character": "Opera Singer",
+      "performer": "Beth Shenton"
+    },
+    {
+      "character": "Oscar De Velt",
+      "performer": "Molly Harriman"
+    },
+    {
+      "character": "The Great Marbini",
+      "performer": "Phoebe Reynolds"
+    },
+    {
+      "character": "Ventriloquist",
+      "performer": "Madison Lovelace"
+    },
+    {
+      "character": "Dummy",
+      "performer": "Lexie Wheaton"
+    },
+    {
+      "character": "Seymour Scoop",
+      "performer": "Jennie Brunskill"
+    },
+    {
+      "character": "Looney Bergonzi",
+      "performer": "Charlotte Cairns-Smith"
+    },
+    {
+      "character": "Pop Becker",
+      "performer": "Sophie Norman"
+    },
+    {
+      "character": "Flash Frankie",
+      "performer": "Samuel Tincknell"
+    },
+    {
+      "character": "Undertakers",
+      "performer": "Olivia Atkinson",
+      "note": "Shared with Sophie Pearce."
+    },
+    {
+      "character": "Undertakers",
+      "performer": "Sophie Pearce",
+      "note": "Shared with Olivia Atkinson."
+    },
+    {
+      "character": "Priest",
+      "performer": "Cameron Strang"
+    },
+    {
+      "character": "Barber",
+      "performer": "Mollie Hancock"
+    },
+    {
+      "character": "Soundman",
+      "performer": "Olivia Busby"
+    },
+    {
+      "character": "Policemen",
+      "performer": "Eve Keeling",
+      "note": "Shared with Maia Till."
+    },
+    {
+      "character": "Policemen",
+      "performer": "Maia Till",
+      "note": "Shared with Eve Keeling."
+    },
+    {
+      "character": "Waitress",
+      "performer": "Chloe Bradshaw"
+    },
+    {
+      "character": "Shelter Cook",
+      "performer": "Stephanie Tomkinson"
+    }
+  ],
+  "ensemble": {
+    "grand_slam_dancers": [
+      "Holly Reid-Foulkes",
+      "Emily Wilson",
+      "Amy Grace",
+      "Maddison Seed",
+      "Louise Hotchkiss",
+      "Sofia Pownall",
+      "Gus Espinosa",
+      "Euan Flynn"
+    ],
+    "notes": {
+      "Gus Espinosa": "Dance Captain",
+      "Euan Flynn": "Vice Dance Captain"
+    }
+  },
+  "band": {
+    "musicians": [
+      {
+        "instrument": "Guitar",
+        "player": "Jonathan Walters"
+      },
+      {
+        "instrument": "Bass",
+        "player": "Laurie Olphin"
+      },
+      {
+        "instrument": "Drums",
+        "player": "Matthew Davis"
+      },
+      {
+        "instrument": "Trumpet",
+        "player": "Craig Stevens"
+      },
+      {
+        "instrument": "Trombone",
+        "player": "Paul Sealey"
+      },
+      {
+        "instrument": "Bassoon (Saturday)",
+        "player": "Peter Godfrey"
+      },
+      {
+        "instrument": "Bassoon (weekdays)",
+        "player": "Tara Thorn"
+      },
+      {
+        "instrument": "Clarinet 1",
+        "player": "Sandra Jones"
+      },
+      {
+        "instrument": "Clarinet 2",
+        "player": "Anna Lamplough"
+      },
+      {
+        "instrument": "Piano",
+        "player": "Henry Salmon"
+      }
+    ]
+  },
+  "production_team": [
+    {
+      "role": "Director",
+      "person": "Nick Earnshaw"
+    },
+    {
+      "role": "Musical Director",
+      "person": "Rob Norman"
+    },
+    {
+      "role": "Choreography",
+      "person": "Ed Costello"
+    },
+    {
+      "role": "Dance Captains",
+      "people": [
+        "Jennie Brunskill",
+        "Gus Espinosa"
+      ]
+    },
+    {
+      "role": "Vice Dance Captain",
+      "person": "Euan Flynn"
+    },
+    {
+      "role": "Ticket Sales",
+      "people": [
+        "Helen Blundy",
+        "Elaine Bennett"
+      ]
+    },
+    {
+      "role": "Stage Management",
+      "person": "Mark Hawley"
+    },
+    {
+      "role": "Costume / Wardrobe",
+      "people": [
+        "Philippa Reynolds",
+        "Julie Perry",
+        "Jennifer Marshall"
+      ]
+    },
+    {
+      "role": "Properties",
+      "person": "Kevin Bennett"
+    },
+    {
+      "role": "Scenery",
+      "people": [
+        "Ian Curno",
+        "Mark Hawley"
+      ]
+    },
+    {
+      "role": "Lighting",
+      "person": "Stafford Gatehouse Theatre"
+    },
+    {
+      "role": "Sound",
+      "person": "Five Towns Theatre"
+    },
+    {
+      "role": "Chaperones",
+      "person": "Julie Perry",
+      "note": "and MYTS parents"
+    },
+    {
+      "role": "Raffle / Programmes",
+      "person": "Elaine Bennett"
+    },
+    {
+      "role": "Programme Design & Print",
+      "person": "KJB UK Ltd"
+    },
+    {
+      "role": "Rehearsal Piano Support",
+      "person": "Oliver Bennett"
+    }
+  ],
+  "society_officers": {
+    "MYTS Committee": {
+      "Chairperson": "Mark Hawley",
+      "Vice Chair": "Kevin Bennett",
+      "Secretary": "Sarah Bishop",
+      "Assistant Secretary": "Jan Lawton",
+      "Treasurer / Publicity": "David Slade",
+      "Ticket Secretary": "Helen Blundy",
+      "Committee": [
+        "Elaine Bennett",
+        "Julie Perry",
+        "John Flynn",
+        "Philippa Reynolds",
+        "Jennifer Marshall",
+        "Ian Curno"
+      ]
+    },
+    "SDOS (parent society)": {
+      "Chair": "Sue Zurawiel"
+    }
+  },
+  "gatehouse_theatre_officials": [
+    {
+      "role": "Artistic Production Manager",
+      "person": "Derrick Gask"
+    },
+    {
+      "role": "Operations Manager",
+      "person": "Stuart Boyd"
+    },
+    {
+      "role": "Technical",
+      "person": "Simon Davies"
+    },
+    {
+      "role": "Administration",
+      "person": "Denise Tomlin"
+    },
+    {
+      "role": "Lighting",
+      "person": "Mark Elkin"
+    },
+    {
+      "role": "Front of House",
+      "people": [
+        "Darren Knapton",
+        "volunteers"
+      ]
+    }
+  ],
+  "musical_numbers": {
+    "act_1": [
+      {
+        "title": "Overture"
+      },
+      {
+        "title": "Bugsy Malone",
+        "performers": [
+          "Bangles",
+          "Tillie",
+          "Loretta",
+          "Dotty",
+          "Velma",
+          "Company"
+        ]
+      },
+      {
+        "title": "Fat Sam's Grand Slam",
+        "performers": [
+          "Grand Slam Dancers",
+          "Customers",
+          "Fat Sam and Gang",
+          "Waiters"
+        ]
+      },
+      {
+        "title": "Bewitched, Bothered and Bewildered",
+        "performers": [
+          "Tillie",
+          "Bangles"
+        ]
+      },
+      {
+        "title": "Tomorrow",
+        "performers": [
+          "Fizzy",
+          "Bangles",
+          "Tillie",
+          "Loretta",
+          "Dotty",
+          "Velma",
+          "Grand Slam Dancers"
+        ]
+      },
+      {
+        "title": "Auditions",
+        "performers": [
+          "Fat Sam's Open Auditions"
+        ]
+      },
+      {
+        "title": "Show Off",
+        "performers": [
+          "Lena",
+          "Auditionees"
+        ]
+      },
+      {
+        "title": "Bad Guys",
+        "performers": [
+          "Fat Sam's Gang",
+          "People on Street"
+        ]
+      },
+      {
+        "title": "I'm Feeling Fine",
+        "performers": [
+          "Blousey"
+        ]
+      },
+      {
+        "title": "Bugsy Malone (Reprise)",
+        "performers": [
+          "Blousey"
+        ]
+      },
+      {
+        "title": "Bad Guys (Reprise)",
+        "performers": [
+          "Fat Sam",
+          "Bugsy",
+          "Dandy Dan and Gang",
+          "Full Company"
+        ]
+      }
+    ],
+    "act_2": [
+      {
+        "title": "My Name Is Tallulah",
+        "performers": [
+          "Tallulah",
+          "Grand Slam Dancers"
+        ]
+      },
+      {
+        "title": "I'm Feeling Fine (Reprise)",
+        "performers": [
+          "Blousey",
+          "Bugsy"
+        ]
+      },
+      {
+        "title": "So You Wanna Be a Boxer",
+        "performers": [
+          "Cagey Joe",
+          "Boxers"
+        ]
+      },
+      {
+        "title": "Ordinary Fool",
+        "performers": [
+          "Blousey"
+        ]
+      },
+      {
+        "title": "Down and Out",
+        "performers": [
+          "Bugsy",
+          "Leroy",
+          "Down and Outs"
+        ]
+      },
+      {
+        "title": "Fat Sam's Grand Slam",
+        "performers": [
+          "Company"
+        ]
+      },
+      {
+        "title": "You Give a Little Love",
+        "performers": [
+          "Company"
+        ]
+      }
+    ]
+  },
+  "context_notes": [
+    "A new production team for MYTS: Nick Earnshaw's first show as director (he had played Fat Sam at the Gatehouse in 1989 and 1994), Rob Norman's first as musical director, and Ed Costello as choreographer.",
+    "The chairman's welcome notes that nearly half the company were new to MYTS, and that MYTS had won the NODA West Midlands award for Best Youth Production for Honk! (2015).",
+    "Joshua Bennett played Bugsy, following his brother Oliver, who had led earlier MYTS shows.",
+    "James Tincknell is credited as a non-performing member.",
+    "The programme advertises the MYTS 10th-anniversary concert at the Gatehouse on 9 April 2017, and the next production, Legally Blonde (from 5 July 2017)."
+  ]
+}
