@@ -1,0 +1,260 @@
+{
+  "$schema_version": 1,
+  "show": {
+    "title": "We MYTS Sing!",
+    "year": 2007,
+    "organisation": "MYTS",
+    "organisation_name_at_time": "Musical Youth Theatre Stafford (part of Stafford and District Operatic Society)",
+    "venue": "Stafford Gatehouse Theatre",
+    "dates": "10-11 July 2007",
+    "programme_type": "Concert of musical theatre songs",
+    "notable": "MYTS's first production."
+  },
+  "source": {
+    "pdf": null,
+    "extracted_from_pages": 4,
+    "extraction_method": "Transcribed by reading phone photos of the printed programme (cover, The Company, Programme, Acknowledgments). No PDF scan.",
+    "note": "Cover prints the title as 'We, MYTS Sing!' and the dates as 'Tuesday 10 & Wednesday 11 July, 7.30pm'; the year is not printed and is taken from the site's show listing."
+  },
+  "ensemble": {
+    "junior_myts": [
+      "Oliver Bennett",
+      "Jeevan Bhangu",
+      "Sian Birch",
+      "Laura Boull",
+      "Chloe Bradshaw",
+      "Natalie Bradshaw",
+      "Emma Brown",
+      "Gemma Cairns Smith",
+      "Sian Crutchley",
+      "Stephanie Golding",
+      "Ben Gomm",
+      "Miles Harrison",
+      "Hannah Lilburne",
+      "Ella May Loveridge",
+      "Lucy Matthews",
+      "Lauren Moseley",
+      "Hannah Musgrave",
+      "Holly Musgrave",
+      "Amy Oakden",
+      "Eve Phillips",
+      "Hannah Riley",
+      "Amelia Shackleton",
+      "Kelly Slade",
+      "Thomas Slade",
+      "Alexandra Smith",
+      "Hannah Smith",
+      "Rebecca Waldron",
+      "Amber Walton",
+      "Judy Wright",
+      "Samantha Wylie"
+    ],
+    "senior_myts": [
+      "Rebecca Bate",
+      "Dasmesh Bhangu",
+      "Imogen Bloxham",
+      "Sarah Cambridge",
+      "Niamh Flynn",
+      "Lauren Holmes",
+      "Hannah Hurley",
+      "Matthew Podesta",
+      "Emily Kimber",
+      "Amy Matthews",
+      "Emily Phillips",
+      "Carly Richardson",
+      "Katherine Urwin"
+    ],
+    "guests": [
+      "Ben Biddle",
+      "Sarah Bishop",
+      "Diane Bowen",
+      "Paul Bowen",
+      "Rebecca Busby",
+      "Louise Cope",
+      "Michelle Cox",
+      "Tim Downes",
+      "Mark Hawley",
+      "Catherine Holt",
+      "Rachel Millar",
+      "Katie Phizacklea",
+      "Andrew Ridal",
+      "Calum Robarts"
+    ],
+    "notes": {
+      "Oliver Bennett": "Printed 'Oliver Bennet'; spelled 'Bennett' in every later MYTS programme.",
+      "Alexandra Smith": "Billed as 'Alex Smith' in later MYTS programmes; kept as printed here."
+    }
+  },
+  "band": {
+    "musicians": [
+      {
+        "instrument": "Musical Director",
+        "player": "Liz Talbot"
+      },
+      {
+        "instrument": "Musician",
+        "player": "Matt Blount"
+      },
+      {
+        "instrument": "Musician",
+        "player": "Russell Hawley"
+      },
+      {
+        "instrument": "Musician",
+        "player": "Tim Sagar"
+      }
+    ],
+    "note": "The programme lists the band by name only, with no instruments. Liz Talbot is credited as Musical Director in the production team."
+  },
+  "production_team": [
+    {
+      "role": "Stage Direction",
+      "person": "Rachel Millar"
+    },
+    {
+      "role": "Musical Director",
+      "person": "Liz Talbot"
+    },
+    {
+      "role": "Choreography",
+      "person": "Katie Phizacklea"
+    },
+    {
+      "role": "Assisted by",
+      "people": [
+        "Diane Bowen",
+        "Michelle Cox"
+      ]
+    },
+    {
+      "role": "Sound",
+      "people": [
+        "Michael Hayes",
+        "Calum Robarts"
+      ]
+    },
+    {
+      "role": "Lighting",
+      "person": "Charles Hague-Armitage"
+    },
+    {
+      "role": "Stage Manager",
+      "person": "Helen Downes"
+    }
+  ],
+  "society_officers": {
+    "MYTS Committee": {
+      "Chair": "Tim Downes",
+      "Vice Chair": "Diane Bowen",
+      "Secretary": "Katie Phizacklea",
+      "Treasurer": "Louise Cope",
+      "Committee Members": [
+        "Ben Biddle",
+        "Michael Carthy",
+        "Michelle Cox",
+        "Andrew Ridal",
+        "Calum Robarts"
+      ]
+    }
+  },
+  "musical_numbers": {
+    "act_1": [
+      {
+        "title": "Anything Goes"
+      },
+      {
+        "title": "There's No Business Like Show Business"
+      },
+      {
+        "title": "Another Opening of Another Show"
+      },
+      {
+        "title": "Do-Re-Mi"
+      },
+      {
+        "title": "So Long, Farewell"
+      },
+      {
+        "title": "Lovely"
+      },
+      {
+        "title": "Get Me to the Church on Time"
+      },
+      {
+        "title": "Food, Glorious Food"
+      },
+      {
+        "title": "Where Is Love?"
+      },
+      {
+        "title": "Pick a Pocket or Two"
+      },
+      {
+        "title": "It's a Fine Life"
+      },
+      {
+        "title": "Consider Yourself"
+      },
+      {
+        "title": "Better Off the Way I Am"
+      },
+      {
+        "title": "Prepare Ye the Way of the Lord"
+      },
+      {
+        "title": "Day by Day"
+      },
+      {
+        "title": "All for the Best"
+      }
+    ],
+    "act_2": [
+      {
+        "title": "Starmaker"
+      },
+      {
+        "title": "Colours of My Life"
+      },
+      {
+        "title": "Lambeth Walk"
+      },
+      {
+        "title": "No Matter What"
+      },
+      {
+        "title": "Stranger to the Rain"
+      },
+      {
+        "title": "The Vaults of Heaven"
+      },
+      {
+        "title": "I Wish I May"
+      },
+      {
+        "title": "Popular"
+      },
+      {
+        "title": "The Letter"
+      },
+      {
+        "title": "Expressing Yourself"
+      },
+      {
+        "title": "Make a New Tomorrow"
+      }
+    ],
+    "note": "The programme groups the songs into unlabelled medleys (e.g. Oliver!, The Sound of Music, Godspell) and gives no performer credits. Titles are lightly normalised: printed 'Do Re Me', 'So-long Farewell', 'Fine Life'."
+  },
+  "sponsors_and_thanks": [
+    "Derek Gask and Stafford Gatehouse Theatre",
+    "Stafford District Arts Council",
+    "Stafford and District Operatic Society",
+    "Mr Matthew Kelly",
+    "John Wheeldon School",
+    "Parent Helpers and Chaperones",
+    "All others too numerous to mention"
+  ],
+  "context_notes": [
+    "MYTS's first production: a two-night concert of musical theatre songs, sung by Junior and Senior MYTS with guests, many of them from the adult society and the MYTS committee."
+  ]
+}
