@@ -51,7 +51,7 @@
       { "instrument": "Drums",      "player": "Jack Groom" },
       { "instrument": "Percussion", "player": "Matthew Davis" },
       { "instrument": "Guitar 1",   "player": "Rich Rowley" },
-      { "instrument": "Guitar 2",   "player": "Doug McMillan" },
+      { "instrument": "Guitar 2",   "player": "Doug McIntosh", "note": "Previously listed here as Doug McMillan; corrected to his name as credited in later programmes." },
       { "instrument": "Keyboard 1", "player": "Roger Foxcroft" },
       { "instrument": "Keyboard 2", "player": "Abbey Ovens" },
       { "instrument": "Reeds",      "player": "Calum Robarts" }
