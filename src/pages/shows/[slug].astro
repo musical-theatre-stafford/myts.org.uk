@@ -30,6 +30,8 @@ const pdf: string | null = (photoManifest as any).shows?.[slug]?.pdf ?? null;
 const pdfUrl = pdf ? `${MEDIA.base}/${slug}/${pdf}` : null;
 const noda = (nodaData as Record<string, 'nominated' | 'awarded'>)[slug] ?? null;
 const nodaReport = (nodaReports as Record<string, string>)[slug] ?? null;
+// TEMPORARY (Dec 2026): online souvenir programme while printed copies are delayed.
+const flipbookUrl = slug === 'we-myts-still-sing-2026' ? `/shows/${slug}/programme/` : null;
 
 const now = new Date();
 const start = show.data.dates_start;
@@ -105,8 +107,11 @@ const eventSchema = {
         {show.data.ticket_url && status !== 'past' && (
           <p><a class="btn btn-primary" href={show.data.ticket_url} target="_blank" rel="noopener">Book tickets</a></p>
         )}
-        {(pdfUrl || nodaReport) && (
+        {(pdfUrl || nodaReport || flipbookUrl) && (
           <div class="detail-actions">
+            {flipbookUrl && (
+              <a class="btn btn-primary" href={flipbookUrl}>Read the programme</a>
+            )}
             {pdfUrl && (
               <a class="btn btn-primary" href={pdfUrl} target="_blank" rel="noopener">
                 Download the programme (PDF)<ExtIcon />

@@ -1,0 +1,223 @@
+---
+// TEMPORARY (Dec 2026): online flick-through of the We MYTS Still Sing souvenir
+// programme, because the printed copies didn't arrive in time. Remove this
+// folder, public/programme-2026/ and the "Read the programme" button in
+// src/pages/shows/[slug].astro once the concert moves to the archive.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ExtIcon from '../../../components/ExtIcon.astro';
+
+// Link to buy a printed copy. Leave empty to hide the button.
+const BUY_URL = '';
+
+const PAGES = 44;
+const pages = Array.from({ length: PAGES }, (_, i) => i + 1);
+const img = (n: number) => `/programme-2026/${n}.webp`;
+const thumb = (n: number) => `/programme-2026/thumb-${n}.webp`;
+---
+<BaseLayout
+  title="We MYTS Still Sing — souvenir programme"
+  description="Flick through the souvenir programme for We MYTS Still Sing, celebrating 20 years of Musical Youth Theatre Stafford."
+  ogImage={img(1)}
+>
+  <section class="section programme-viewer">
+    <div class="container">
+      <p class="breadcrumb"><a href="/shows/we-myts-still-sing-2026/">&larr; We MYTS Still Sing</a></p>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Souvenir programme</p>
+          <h1>We MYTS Still Sing</h1>
+          <p class="lede">Flick through the programme for our 20th anniversary concert.</p>
+        </div>
+        {BUY_URL && (
+          <a class="btn btn-primary" href={BUY_URL} target="_blank" rel="noopener">
+            Buy a printed copy<ExtIcon />
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="book" id="book" aria-live="polite">
+        <button class="nav prev" id="prev" type="button" aria-label="Previous page">&#8249;</button>
+        <div class="pages" id="pages">
+          {pages.map((n) => (
+            <figure class="page" data-page={n} id={`page-${n}`}>
+              <img
+                src={img(n)}
+                alt={`Programme page ${n}`}
+                width="997"
+                height="1400"
+                loading={n <= 3 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+        <button class="nav next" id="next" type="button" aria-label="Next page">&#8250;</button>
+      </div>
+      <p class="counter" id="counter"></p>
+
+      <ol class="thumbs" id="thumbs" aria-label="Jump to page">
+        {pages.map((n) => (
+          <li>
+            <a href={`#page-${n}`} data-page={n}>
+              <img src={thumb(n)} alt="" width="171" height="240" loading="lazy" decoding="async" />
+              <span>{n}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: flex; flex-wrap: wrap; gap: 1rem 2rem;
+    align-items: flex-end; justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .intro h1 { margin: 0.2rem 0 0.4rem; }
+  .intro .lede { margin: 0; color: var(--myts-muted); }
+  .intro .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+  /* Without JavaScript every page is simply stacked. */
+  .pages { display: grid; gap: 1rem; justify-items: center; }
+  .page { margin: 0; }
+  .page img { box-shadow: var(--myts-shadow-lg); border-radius: 4px; }
+  .nav, .counter { display: none; }
+
+  /* With JavaScript: a page-turner. */
+  :global(.js-book) .book {
+    position: relative; display: flex; align-items: center; gap: 0.75rem;
+    background: #0d1426; border-radius: var(--myts-radius-lg);
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    touch-action: pan-y pinch-zoom;
+  }
+  :global(.js-book) .pages {
+    flex: 1; display: flex; justify-content: center; gap: 0;
+    min-width: 0;
+  }
+  :global(.js-book) .page { display: none; flex: 0 1 auto; min-width: 0; }
+  :global(.js-book) .page.shown { display: block; }
+  :global(.js-book) .page img {
+    max-height: min(78vh, 1400px); width: auto; max-width: 100%; border-radius: 0;
+  }
+  :global(.js-book) .nav {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    border: 0; background: var(--myts-accent); color: var(--myts-text);
+    font-size: 2rem; line-height: 1; cursor: pointer;
+  }
+  :global(.js-book) .nav:disabled { opacity: 0.3; cursor: default; }
+  :global(.js-book) .counter {
+    display: block; text-align: center; color: var(--myts-muted);
+    margin: 0.75rem 0 0;
+  }
+
+  .thumbs {
+    list-style: none; padding: 0; margin: 1.5rem 0 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 0.6rem;
+  }
+  .thumbs a {
+    display: block; text-align: center; text-decoration: none;
+    color: var(--myts-muted); font-size: 0.8rem;
+  }
+  .thumbs img { border: 2px solid transparent; border-radius: 3px; }
+  .thumbs a.current img { border-color: var(--myts-accent); }
+  .thumbs a.current { color: var(--myts-text); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    /* On phones the arrows float over the page edges to leave room for the page. */
+    :global(.js-book) .book { padding: 0.5rem; }
+    :global(.js-book) .nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 1;
+      width: 2.25rem; height: 2.25rem; font-size: 1.6rem; opacity: 0.85;
+    }
+    :global(.js-book) .nav.prev { left: 0.25rem; }
+    :global(.js-book) .nav.next { right: 0.25rem; }
+    :global(.js-book) .nav:disabled { opacity: 0; pointer-events: none; }
+    :global(.js-book) .page.shown { flex: 1 1 100%; }
+    :global(.js-book) .page img { width: 100%; height: auto; max-height: none; }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  root.classList.add('js-book');
+
+  const pages = Array.from(document.querySelectorAll<HTMLElement>('.page'));
+  const thumbs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.thumbs a'));
+  const prev = document.getElementById('prev') as HTMLButtonElement;
+  const next = document.getElementById('next') as HTMLButtonElement;
+  const counter = document.getElementById('counter')!;
+  const book = document.getElementById('book')!;
+  const total = pages.length;
+  const wide = window.matchMedia('(min-width: 900px)');
+
+  // Booklet spreads: cover alone, then 2–3, 4–5 … and the back cover alone.
+  function spreadFor(n: number): number[] {
+    if (!wide.matches) return [n];
+    if (n === 1) return [1];
+    const left = n % 2 === 0 ? n : n - 1;
+    return left + 1 <= total && left !== total ? [left, left + 1] : [left];
+  }
+
+  let current = 1;
+
+  function show(n: number, updateHash = true) {
+    current = Math.min(Math.max(1, n), total);
+    const spread = spreadFor(current);
+    current = spread[0];
+    pages.forEach((p) => p.classList.toggle('shown', spread.includes(Number(p.dataset.page))));
+    thumbs.forEach((t) => t.classList.toggle('current', spread.includes(Number(t.dataset.page))));
+    prev.disabled = current <= 1;
+    next.disabled = spread[spread.length - 1] >= total;
+    counter.textContent =
+      spread.length > 1 ? `Pages ${spread[0]}–${spread[1]} of ${total}` : `Page ${spread[0]} of ${total}`;
+    // Warm up the next spread so turning feels instant.
+    const after = spread[spread.length - 1] + 1;
+    [after, after + 1].forEach((k) => {
+      const im = pages[k - 1]?.querySelector('img');
+      if (im) im.loading = 'eager';
+    });
+    if (updateHash) history.replaceState(null, '', `#p${current}`);
+  }
+
+  const step = (dir: 1 | -1) => {
+    const spread = spreadFor(current);
+    show(dir === 1 ? spread[spread.length - 1] + 1 : spread[0] - 1);
+  };
+
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+
+  thumbs.forEach((t) =>
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      show(Number(t.dataset.page));
+      book.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }),
+  );
+
+  // Swipe left/right on touch screens.
+  let x0: number | null = null;
+  book.addEventListener('touchstart', (e) => {
+    x0 = e.touches.length === 1 ? e.touches[0].clientX : null;
+  }, { passive: true });
+  book.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+
+  wide.addEventListener('change', () => show(current, false));
+
+  const fromHash = Number(location.hash.replace(/^#(page-|p)/, ''));
+  show(fromHash || 1, false);
+</script>
