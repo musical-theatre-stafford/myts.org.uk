@@ -23,6 +23,8 @@ const ensembleKey = Object.keys(data).find(
   (k) => /ensemble|chorus/i.test(k) && Array.isArray(data[k]) && typeof data[k][0] === 'string'
 );
 const ensemble = ensembleKey ? data[ensembleKey] : [];
+// Optional override, e.g. "Performers" for a concert where there's no cast/chorus split.
+const ensembleHeading = data.ensemble_heading ?? 'Ensemble & chorus';
 
 // Some shows bill the ensemble in named groups (e.g. "singing_crows": [...]).
 // Turn each key into a readable heading: "lollypop_guild" -> "Lollypop Guild".
@@ -50,6 +52,13 @@ const band = (Array.isArray(bandArr) ? bandArr : []).map((m) => ({
 }));
 
 const team = (Array.isArray(data.production_team) ? data.production_team : []).map((t) => ({
+  role: t.role,
+  who: t.person ?? (Array.isArray(t.people) ? t.people.join(', ') : t.people) ?? '',
+}));
+
+// Committee "for posterity" — an explicit list in the same shape as production_team.
+// (Older programmes keep their officers in society_officers, which isn't shown.)
+const committee = (Array.isArray(data.committee) ? data.committee : []).map((t) => ({
   role: t.role,
   who: t.person ?? (Array.isArray(t.people) ? t.people.join(', ') : t.people) ?? '',
 }));
@@ -94,7 +103,7 @@ const notes = Array.isArray(data.context_notes) ? data.context_notes : [];
 
   {ensemble.length > 0 && (
     <div class="prog-block">
-      <h3>Ensemble &amp; chorus</h3>
+      <h3>{ensembleHeading}</h3>
       <p class="names">{ensemble.join(' · ')}</p>
     </div>
   )}
@@ -152,6 +161,17 @@ const notes = Array.isArray(data.context_notes) ? data.context_notes : [];
       <h3>Production team</h3>
       <dl class="pairs">
         {team.map((t) => (
+          <div class="pair"><dt>{t.role}</dt><dd>{t.who}</dd></div>
+        ))}
+      </dl>
+    </div>
+  )}
+
+  {committee.length > 0 && (
+    <div class="prog-block">
+      <h3>Committee</h3>
+      <dl class="pairs">
+        {committee.map((t) => (
           <div class="pair"><dt>{t.role}</dt><dd>{t.who}</dd></div>
         ))}
       </dl>

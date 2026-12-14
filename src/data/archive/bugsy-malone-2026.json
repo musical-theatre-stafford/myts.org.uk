@@ -31,11 +31,11 @@
     { "character": "Angelo",            "performer": "Ivy Mallon" },
     { "character": "Louie",             "performer": "Phoebe Cole" },
     { "character": "Snake Eyes",        "performer": "Harry Cottrill" },
-    { "character": "Babyface",          "performer": "Immy Patrick" },
+    { "character": "Babyface",          "performer": "Imogen Patrick" },
     { "character": "Looney Bergonzi",   "performer": "Summer Sadler" },
     { "character": "Fat Sam's Gang",    "performer": "Bella Harrison, Rosie Rowley" },
     { "character": "Bronx Charlie",     "performer": "Charlie Wynn-Jones" },
-    { "character": "Yonkers",           "performer": "Liv Wynn-Jones" },
+    { "character": "Yonkers",           "performer": "Olivia Wynn-Jones" },
     { "character": "Doodle",            "performer": "Poppy Wheildon" },
     { "character": "Dandy Dan's Gang",  "performer": "Abigail Burley, Arianna Russo, Bella Rowland, Evelyn Abbott, Niamh Plimmer, Penny Walker" },
     { "character": "Leroy",             "performer": "George Gowodo" },
@@ -45,7 +45,7 @@
     { "character": "Shady",             "performer": "Erin Gibbs" },
     { "character": "Velma",             "performer": "Erin Stephenson" },
     { "character": "Lt. O'Dreary",      "performer": "Franklyn Lycett" },
-    { "character": "Loretta",           "performer": "Jess White" },
+    { "character": "Loretta",           "performer": "Jessica White" },
     { "character": "Seymour Scoop",     "performer": "Lucy Soden" },
     { "character": "Bangles",           "performer": "Rhea Skews" },
     { "character": "Cpt. Smolsky",      "performer": "Rory Scott" },
@@ -59,7 +59,7 @@
   "ensemble": [
     "Alyssa Darmody", "Lauren Nightingale", "Llayla Brassington", "Lylah Wheatley",
     "Phoebe Winter", "Phoebe Bolton", "Poppy Roberts-Walton", "Ronnie Marsden",
-    "Rory Down", "Rosie Munday-Crates", "Scarlett Frost"
+    "Aurora Down", "Rosie Munday-Crates", "Scarlett Frost"
   ],
   "production_team": [
     { "role": "Director", "person": "Katy Ernest" },

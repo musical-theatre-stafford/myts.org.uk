@@ -1,0 +1,153 @@
+{
+  "$schema_version": 1,
+  "show": {
+    "title": "We MYTS Still Sing",
+    "year": 2026,
+    "organisation": "MYTS",
+    "organisation_name_at_time": "Musical Youth Theatre Stafford",
+    "venue": "Crown Wharf Theatre, Stone",
+    "dates": "13 December 2026",
+    "programme_type": "20th anniversary concert"
+  },
+  "source": {
+    "pdf": "programme.pdf",
+    "extraction_method": "Supplied directly by Roger Foxcroft: performers from the concert-day attendance register (those marked present). Unlike the rest of the archive, this page deliberately uses each performer's 'known as' name where the register gives one (e.g. Abi Burley, Rory Down); other shows keep full first names. Concert team from the programme's 'The Concert Team' page; committee as at December 2026. Not extracted from the PDF.",
+    "note": "The souvenir programme lists everyone who has been involved with MYTS over 20 years (around 500 people), so no cast list has been taken from it."
+  },
+  "ensemble_heading": "Performers",
+  "ensemble": [
+    "Abi Burley",
+    "Ada Rust",
+    "Aden Lee",
+    "Alyssa Darmody",
+    "Amber Stevenson",
+    "Amelia McMahon",
+    "Annie Connell",
+    "Annie Rea",
+    "Ash Armitage",
+    "Bella Rowland",
+    "Beth Bates",
+    "Charlie Hall",
+    "Charlie Wynn-Jones",
+    "Erin Gibbs",
+    "Erin Stephenson",
+    "Esme Rust",
+    "Ethan Travers",
+    "Evan Bailey",
+    "Evelyn Abbott",
+    "Fran Kent",
+    "Franklyn Lycett",
+    "Hattie Walker",
+    "Immy Patrick",
+    "Isabella Sanders",
+    "Ivy Mallon",
+    "Jamie Gardner",
+    "Jess White",
+    "Laura Phillips",
+    "Liv Wynn-Jones",
+    "Llayla Brassington",
+    "Lois Milnes",
+    "Lucy Armitage",
+    "Lucy Soden",
+    "Luna Winter-Knight",
+    "Maggie Champion",
+    "Penny Walker",
+    "Phoebe Bolton",
+    "Phoebe Cole",
+    "Phoebe Rea",
+    "Phoebe Winter-Knight",
+    "Poppy Roberts",
+    "Poppy Wheildon",
+    "Rhea Skews",
+    "Ronnie Marsden",
+    "Rory Down",
+    "Rory Scott",
+    "Rosie Munday-Crates",
+    "Rosie Rowley",
+    "Ruby Bentley",
+    "Scarlett Frost",
+    "Summer Sadler"
+  ],
+  "band": {
+    "musicians": [
+      {
+        "instrument": "Musical Director",
+        "player": "Laura Foxcroft"
+      },
+      {
+        "instrument": "Piano",
+        "player": "Roger Foxcroft"
+      },
+      {
+        "instrument": "Keyboard 2",
+        "player": "Ruairi Leonard"
+      },
+      {
+        "instrument": "Bass",
+        "player": "Jon Burr"
+      },
+      {
+        "instrument": "Drums",
+        "player": "Lilith Foxcroft"
+      }
+    ]
+  },
+  "production_team": [
+    {
+      "role": "Musical Director",
+      "person": "Laura Foxcroft"
+    },
+    {
+      "role": "Comperes",
+      "people": [
+        "David Reynolds",
+        "Sam Simkin"
+      ]
+    },
+    {
+      "role": "Sound & Lights",
+      "people": [
+        "Mark Doran",
+        "Dave Patrick"
+      ]
+    },
+    {
+      "role": "Stage Manager",
+      "person": "Craig Chesters"
+    }
+  ],
+  "committee": [
+    {
+      "role": "Chair",
+      "person": "Roger Foxcroft"
+    },
+    {
+      "role": "Secretary",
+      "person": "Craig Chesters"
+    },
+    {
+      "role": "Finance Director",
+      "person": "Sam Parton"
+    },
+    {
+      "role": "Safeguarding Officer",
+      "person": "Ruth Stephenson"
+    },
+    {
+      "role": "Licensing Officer",
+      "person": "Henry Whittaker"
+    },
+    {
+      "role": "Committee Members",
+      "people": [
+        "Jono Down",
+        "David Parton",
+        "Holly Garratley",
+        "Karen Keen"
+      ]
+    }
+  ],
+  "context_notes": [
+    "A concert celebrating 20 years of Musical Youth Theatre Stafford, bringing together past members, present performers and future stars."
+  ]
+}
