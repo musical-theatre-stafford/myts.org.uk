@@ -1,0 +1,19 @@
+name: Review relay
+
+# Does nothing itself. A submitted or dismissed review fires this, and its
+# completion re-runs review-gate.yml (via `workflow_run`), which always runs
+# from main. Kept trivially empty and permissionless on purpose: a PR that
+# edits this file can only stop the gate re-checking (it fails closed), not
+# make it pass.
+
+on:
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+permissions: {}
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Review on PR #${{ github.event.pull_request.number }} — review-gate will re-check."
