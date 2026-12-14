@@ -17,4 +17,8 @@ jobs:
   relay:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "${{ github.event_name }} on PR #${{ github.event.pull_request.number }} — review-gate will re-check."
+      - name: Hand over to review-gate
+        env:
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: 'echo "$EVENT on PR $PR - review-gate will re-check."'
