@@ -1,0 +1,134 @@
+name: Review gate
+
+# Replaces GitHub's "required approvals" on main with ONE required check,
+# `review-gate`, so the repo owner's own PRs don't need an (impossible) self-
+# approval, while everyone else's still need review:
+#
+#   - PR by the owner, and every commit in it authored by the owner → pass.
+#     (If anyone else — e.g. a bot — has pushed commits onto it, the normal
+#     rules below apply instead.)
+#   - Anyone else → at least ONE approval on the latest commit (marketing can
+#     approve content PRs), AND, if the PR touches a path in .github/CODEOWNERS,
+#     an approval on the latest commit from one of that path's code owners.
+#
+# "On the latest commit" mirrors the old dismiss-stale / last-push-approval
+# settings: pushing new commits means it needs approving again.
+#
+# Security: this runs on `pull_request_target` and `workflow_run`, which ALWAYS
+# use the copy of this file on main — never the PR's — and it never checks out
+# or runs PR code. CODEOWNERS is read from the base branch too. So a PR can't
+# rewrite its own gate. Reviews don't have a main-branch-only event, so
+# review-relay.yml (triggered by reviews) just finishes, and its completion
+# re-runs this gate via `workflow_run`.
+#
+# Branch protection on main requires the `review-gate` status, from the
+# GitHub Actions app. The owner keeps admin override for emergencies.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  workflow_run:
+    workflows: [Review relay]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: review-gate-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate and post the review-gate status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER_LOGIN: rogerfoxcroft
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const { execFileSync } = require('child_process');
+          const { REPO, OWNER_LOGIN } = process.env;
+          const api = (path, ...extra) =>
+            JSON.parse(execFileSync('gh', ['api', ...extra, path], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'pipe'] }));
+          const pages = (path) => api(path, '--paginate', '--slurp').flat();
+
+          // Which PR? Directly from pull_request_target; via the head SHA for workflow_run.
+          let number = process.env.PR_NUMBER;
+          if (!number) {
+            const prs = api(`repos/${REPO}/commits/${process.env.HEAD_SHA}/pulls`)
+              .filter((p) => p.state === 'open' && p.base.repo.full_name === REPO);
+            if (!prs.length) { console.log('No open PR for this commit; nothing to do.'); process.exit(0); }
+            number = prs[0].number;
+          }
+          const pr = api(`repos/${REPO}/pulls/${number}`);
+          if (pr.state !== 'open') { console.log(`PR #${number} is not open.`); process.exit(0); }
+          const head = pr.head.sha;
+          const author = pr.user.login;
+
+          const post = (state, description) => {
+            console.log(`PR #${number} @ ${head.slice(0, 7)}: ${state} — ${description}`);
+            execFileSync('gh', ['api', '-X', 'POST', `repos/${REPO}/statuses/${head}`,
+              '-f', `state=${state}`, '-f', 'context=review-gate',
+              '-f', `description=${description.slice(0, 140)}`,
+              '-f', `target_url=${pr.html_url}`], { stdio: 'inherit' });
+          };
+
+          // 1. The owner's own PR, with only the owner's commits → pass.
+          const commits = pages(`repos/${REPO}/pulls/${number}/commits?per_page=100`);
+          const allOwners = commits.length > 0 && commits.every((c) => c.author && c.author.login === OWNER_LOGIN);
+          if (author === OWNER_LOGIN && allOwners) {
+            post('success', `Opened by @${OWNER_LOGIN} (all commits theirs) — no approval needed`);
+            process.exit(0);
+          }
+
+          // 2. Everyone else: approvals that are current on the latest commit.
+          const latest = new Map(); // each reviewer's most recent decisive review
+          for (const r of pages(`repos/${REPO}/pulls/${number}/reviews?per_page=100`)) {
+            if (['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(r.state) && r.user) latest.set(r.user.login, r);
+          }
+          const approvers = new Set([...latest.values()]
+            .filter((r) => r.state === 'APPROVED' && r.commit_id === head && r.user.login !== author)
+            .map((r) => r.user.login));
+
+          // Code owners, from the BASE branch's CODEOWNERS (last matching rule wins).
+          let rules = [];
+          try {
+            const f = api(`repos/${REPO}/contents/.github/CODEOWNERS?ref=${encodeURIComponent(pr.base.ref)}`);
+            rules = Buffer.from(f.content, 'base64').toString('utf8').split('\n')
+              .map((l) => l.replace(/#.*/, '').trim()).filter(Boolean)
+              .map((l) => { const [pattern, ...owners] = l.split(/\s+/); return { pattern, owners: owners.map((o) => o.replace(/^@/, '')) }; });
+          } catch { console.log('No CODEOWNERS on base branch.'); }
+          const toRegex = (p) => {
+            const anchored = p.startsWith('/');
+            let s = p.replace(/^\//, '').replace(/[.+^${}()|[\]\\]/g, '\\$&')
+              .replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*').replace(/\?/g, '[^/]');
+            s = s.endsWith('/') ? `${s}.*` : `${s}(/.*)?`;
+            return new RegExp(`${anchored ? '^' : '(^|.*/)'}${s}$`);
+          };
+          const compiled = rules.map((r) => ({ ...r, re: toRegex(r.pattern) }));
+          const ownersFor = (path) => { let hit = null; for (const r of compiled) if (r.re.test(path)) hit = r; return hit; };
+
+          const files = pages(`repos/${REPO}/pulls/${number}/files?per_page=100`);
+          const paths = files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean));
+          const missing = new Set();
+          for (const p of paths) {
+            const rule = ownersFor(p);
+            if (rule && rule.owners.length && !rule.owners.some((o) => approvers.has(o))) missing.add(rule.owners.join(' or @'));
+          }
+
+          if (approvers.size === 0) {
+            post('pending', missing.size ? `Needs approval from @${[...missing].join(', @')}` : 'Needs an approving review on the latest commit');
+          } else if (missing.size) {
+            post('pending', `Technical files changed — needs approval from @${[...missing].join(', @')}`);
+          } else {
+            post('success', `Approved by ${[...approvers].map((a) => '@' + a).join(', ')}`);
+          }
+          NODE

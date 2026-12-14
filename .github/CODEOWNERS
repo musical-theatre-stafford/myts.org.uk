@@ -1,8 +1,9 @@
 # CODEOWNERS — who must review changes to sensitive files.
 #
 # GitHub auto-requests a review from these owners on any PR touching the matched
-# paths. With branch protection's "Require review from Code Owners" enabled,
-# their approval becomes REQUIRED to merge.
+# paths. The `review-gate` check (.github/workflows/review-gate.yml), required by
+# branch protection on main, reads this file from main and makes a code owner's
+# approval REQUIRED to merge — except on the owner's own PRs.
 #
 # Scope: TECHNICAL / build / CI files only — the plumbing a content or design
 # change should never need (see CLAUDE.md). Layout, components, styling and
