@@ -7,7 +7,8 @@ name: Claude handles issues
 # Auth:
 #   CLAUDE_CODE_OAUTH_TOKEN — Claude Max/Pro subscription token, generated with
 #     `claude setup-token` (uses the subscription, not API credits).
-#   BOT_APP_ID / BOT_PRIVATE_KEY — the "MYTS site bot" GitHub App. Each job
+#   BOT_CLIENT_ID / BOT_PRIVATE_KEY — the "MYTS site bot" GitHub App (its Client
+#     ID, not the numeric App ID). Each job
 #     mints a short-lived (1 hour, revoked at job end) installation token for
 #     checkout and Claude's branch/PR/comment operations. The app is not an
 #     admin and has no Workflows permission, so a leaked token can't bypass
@@ -51,7 +52,7 @@ jobs:
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.BOT_APP_ID }}
+          client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           permission-issues: write
 
@@ -99,7 +100,7 @@ jobs:
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.BOT_APP_ID }}
+          client-id: ${{ vars.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-issues: write
