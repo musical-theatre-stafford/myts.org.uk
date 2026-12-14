@@ -14,19 +14,17 @@ name: Review gate
 # "On the latest commit" mirrors the old dismiss-stale / last-push-approval
 # settings: pushing new commits means it needs approving again.
 #
-# Security: this runs on `pull_request_target` and `workflow_run`, which ALWAYS
-# use the copy of this file on main — never the PR's — and it never checks out
-# or runs PR code. CODEOWNERS is read from the base branch too. So a PR can't
-# rewrite its own gate. Reviews don't have a main-branch-only event, so
-# review-relay.yml (triggered by reviews) just finishes, and its completion
-# re-runs this gate via `workflow_run`.
+# Security: this runs ONLY on `workflow_run`, which always uses the copy of
+# this file on main — never the PR's — and it never checks out or runs PR code.
+# CODEOWNERS is read from the base branch too. So a PR can't rewrite its own
+# gate. review-relay.yml (an empty workflow fired by PR and review events) is
+# what wakes it up. (We don't use `pull_request_target`: GitHub blocks it on
+# public repos by default, and avoiding it keeps that policy closed.)
 #
 # Branch protection on main requires the `review-gate` status, from the
 # GitHub Actions app. The owner keeps admin override for emergencies.
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, edited]
   workflow_run:
     workflows: [Review relay]
     types: [completed]
@@ -37,7 +35,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: review-gate-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
+  group: review-gate-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: true
 
 jobs:
@@ -49,7 +47,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           OWNER_LOGIN: rogerfoxcroft
-          PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
@@ -60,9 +57,9 @@ jobs:
             JSON.parse(execFileSync('gh', ['api', ...extra, path], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'pipe'] }));
           const pages = (path) => api(path, '--paginate', '--slurp').flat();
 
-          // Which PR? Directly from pull_request_target; via the head SHA for workflow_run.
-          let number = process.env.PR_NUMBER;
-          if (!number) {
+          // Which PR? Found from the relay run's head commit.
+          let number;
+          {
             const prs = api(`repos/${REPO}/commits/${process.env.HEAD_SHA}/pulls`)
               .filter((p) => p.state === 'open' && p.base.repo.full_name === REPO);
             if (!prs.length) { console.log('No open PR for this commit; nothing to do.'); process.exit(0); }
