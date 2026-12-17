@@ -1,5 +1,5 @@
 ---
-name: Abbie Ashall
+name: Abbie Ashall (née Venables)
 photo: ./images/abbie-ashall.jpg
 known_for: Co-creator & star of Spraywatch at the Edinburgh Fringe
 year_left: 2014
